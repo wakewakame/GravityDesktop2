@@ -280,6 +280,19 @@ void gd::Window::OnWindowSizeChanged(int width, int height)
     root_component->resize(width, height);
 }
 
+void gd::Window::RecreateSwapChain()
+{
+    // 既存のスワップチェーンを破棄してから CreateResources を呼ぶと、
+    // 現在のウィンドウ状態で新しいスワップチェーンが作り直される。
+    m_d3dContext->OMSetRenderTargets(0, nullptr, nullptr);
+    m_renderTargetView.Reset();
+    m_depthStencilView.Reset();
+    m_swapChain.Reset();
+    m_d3dContext->Flush();
+
+    CreateResources();
+}
+
 void gd::Window::CreateDevice()
 {
     /*

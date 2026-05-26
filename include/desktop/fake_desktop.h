@@ -11,6 +11,11 @@
 #include "desktop/capture.h"
 #include "hook.h"
 
+// Windows 8 以降の ex-style。古い SDK で未定義の場合に備える。
+#ifndef WS_EX_NOREDIRECTIONBITMAP
+#define WS_EX_NOREDIRECTIONBITMAP 0x00200000L
+#endif
+
 namespace gd
 {
 	class FakeDesktopComponent : public RootComponent
@@ -32,12 +37,29 @@ namespace gd
 			// フックを外す
 			removeHook();
 
-			// デスクトップの祖先ウィンドウを不透明にする
-			if (desktopHwnds.isErr || desktopHwnds.isNone) { return; }
-			show(GetAncestor(desktopHwnds.value.listview, GA_ROOTOWNER));
+			// 透明化したアイコンのウィンドウ（新旧でハンドルが異なる）を不透明に戻す
+			if (NULL != hiddenIconWindow) show(hiddenIconWindow);
 		}
 
 		DWORD getWindowStyle() const override final { return WS_POPUP | WS_CHILD; }
+
+		// Windows 11 24H2 以降の "raised desktop" レイアウトかどうかを判定する。
+		// Progman に WS_EX_NOREDIRECTIONBITMAP が付いていれば新レイアウト（アイコンは
+		// Progman 直下の WS_EX_LAYERED 子、壁紙は Progman 直下の WorkerW）。付いていなければ
+		// 従来レイアウト（Win10 等。アイコン/壁紙は別のトップレベル WorkerW）。
+		static bool isRaisedDesktopLayout()
+		{
+			HWND progman = FindWindow(L"Progman", NULL);
+			if (NULL == progman) return false;
+			return (GetWindowLongPtr(progman, GWL_EXSTYLE) & WS_EX_NOREDIRECTIONBITMAP) != 0;
+		}
+
+		// 新レイアウトではアイコンの裏に描くために生成時から WS_EX_LAYERED が必要
+		// （後から付与すると合成されない）。従来レイアウトでは不要。
+		DWORD getWindowExStyle() const override final
+		{
+			return isRaisedDesktopLayout() ? WS_EX_LAYERED : 0;
+		}
 
 		void update(float elapsedTime, const gd::Mouse& mouse, const gd::Keyboard& keyboard) override
 		{
@@ -57,36 +79,75 @@ namespace gd
 				return;
 			}
 
-			// 既に起動済みかをチェック
-			if (NULL != FindWindowEx(desktopHwnds_.value.wallpaper, NULL, NULL, NULL))
+			desktopHwnds = desktopHwnds_;
+
+			// 多重起動のチェック（名前付きミューテックス）
+			static HANDLE instanceMutex = CreateMutex(NULL, TRUE, L"GravityDesktop2_SingleInstance");
+			if (NULL != instanceMutex && ERROR_ALREADY_EXISTS == GetLastError())
 			{
 				Windows::error(L"既に起動しています");
 				closeWindow();
 				return;
 			}
 
-			desktopHwnds = desktopHwnds_;
+			HWND progman = FindWindow(L"Progman", NULL);
+			HWND wallpaper = desktopHwnds.value.wallpaper;           // 壁紙を描く WorkerW
 
-			// 自身の親ウィンドウを壁紙のウィンドウに設定
-			SetParent(hWnd, desktopHwnds.value.wallpaper);
-
-			// 自身のウィンドウの位置とサイズを調整する
+			// ウィンドウの位置とサイズを壁紙ウィンドウに合わせる（新旧共通）
 			const int dpiA = 96;
-			const int dpiB = GetDpiForWindow(desktopHwnds.value.wallpaper);
-			RECT rc; GetClientRect(desktopHwnds.value.wallpaper, &rc);
+			const int dpiB = GetDpiForWindow(wallpaper);
+			RECT rc; GetClientRect(wallpaper, &rc);
 			const SIZE sz{ (rc.right - rc.left) * dpiB / dpiA, (rc.bottom - rc.top) * dpiB / dpiA };
-			SetWindowPos(hWnd, HWND_BOTTOM, 0, 0, sz.cx, sz.cy, 0);
-			setSize(sz.cx, sz.cy);
 
-			// デスクトップアイコンを透明にする
-			HWND ancestor = GetAncestor(desktopHwnds.value.listview, GA_ROOTOWNER);
-			hide(ancestor);
+			if (isRaisedDesktopLayout())
+			{
+				// 【新レイアウト: Windows 11 24H2(build 26100+)】
+				// 自前の WS_EX_LAYERED 子ウィンドウを Progman 直下に置き、SHELLDLL_DefView の
+				// 下・壁紙 WorkerW の上に z-order する（Microsoft 公式回答 / Lively issue #2074）。
+				// ウィンドウは getWindowExStyle() により生成時から WS_EX_LAYERED になっている。
+				HWND defView = GetParent(desktopHwnds.value.listview);   // SHELLDLL_DefView
+
+				// 1) Progman 直下へ再ペアレントし、子ウィンドウにする
+				SetParent(hWnd, progman);
+				LONG_PTR style = GetWindowLongPtr(hWnd, GWL_STYLE);
+				SetWindowLongPtr(hWnd, GWL_STYLE, (style & ~WS_POPUP) | WS_CHILD);
+
+				// 2) サイズを合わせる
+				SetWindowPos(hWnd, NULL, 0, 0, sz.cx, sz.cy, SWP_NOZORDER | SWP_NOACTIVATE);
+				setSize(sz.cx, sz.cy);
+
+				// 3) 最終状態(再ペアレント済み・レイヤード)になったのでスワップチェーンを
+				//    作り直す。これをしないと描画が合成されない。
+				recreateSwapChain();
+
+				// 4) z-order: 自分を SHELLDLL_DefView の真下に、壁紙 WorkerW を自分の真下にする
+				SetWindowPos(hWnd, defView, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+				SetWindowPos(wallpaper, hWnd, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+
+				// 隠す対象は SHELLDLL_DefView（アイコン）
+				hiddenIconWindow = defView;
+			}
+			else
+			{
+				// 【従来レイアウト: Windows 10 等】
+				// 壁紙の WorkerW に再ペアレントして最背面に置く（従来どおりの実績ある方式）。
+				// この経路ではウィンドウは非レイヤードで、スワップチェーンの作り直しも不要。
+				SetParent(hWnd, wallpaper);
+				SetWindowPos(hWnd, HWND_BOTTOM, 0, 0, sz.cx, sz.cy, 0);
+				setSize(sz.cx, sz.cy);
+
+				// 隠す対象はアイコンの祖先ウィンドウ（アイコン専用 WorkerW）
+				hiddenIconWindow = GetAncestor(desktopHwnds.value.listview, GA_ROOTOWNER);
+			}
+
+			// 実際のデスクトップアイコンを透明にして隠す
+			hide(hiddenIconWindow);
 
 			// 壁紙ウィンドウにキーイベントやマウスイベントが届くようにする
-			EnableWindow(desktopHwnds.value.wallpaper, TRUE);
+			EnableWindow(wallpaper, TRUE);
 
-			// 壁紙ウィンドウへのマウスイベントとキーイベントのフックをする
-			if (insertHook(desktopHwnds.value.wallpaper, hWnd))
+			// 壁紙ウィンドウへのマウス・キーイベントをフックして自分へ転送する
+			if (insertHook(wallpaper, hWnd))
 			{
 				Windows::error(L"デスクトップのフックに失敗しました。");
 				closeWindow();
@@ -112,33 +173,29 @@ namespace gd
 
 			HWND Progman = FindWindow(L"Progman", NULL);
 			if (NULL == Progman) return Result<DesktopHwnds>::Err(L"Progmanのウィンドウハンドル取得に失敗しました。");
-			HWND SHELLDLL_DefView = FindWindowEx(Progman, NULL, L"SHELLDLL_DefView", L"");
-			// デスクトップの壁紙とアイコンが1つのウィンドウにまとまっている場合
-			if (NULL != SHELLDLL_DefView)
-			{
-				// 壁紙とアイコンをそれぞれ別のウィンドウに分離させる
-				if (0 == SendMessageTimeout(Progman, 0x052C, 0, 0, 0x0, 10000, NULL))
-				{
-					return Result<DesktopHwnds>::Err(L"壁紙とアイコンの分離に失敗しました。");
-				}
-			}
 
-			// WorkerWのSysListView32ハンドル取得
+			// 壁紙とアイコンを別ウィンドウに分離させるためのメッセージ。
+			// 古い Windows ではこれで壁紙用の WorkerW が作られるが、新しい Windows 11
+			// (build 26100+) では SHELLDLL_DefView は Progman 直下のままで分離されない。
+			// どちらでも続行できるよう、戻り値は見ずに送るだけにする。
+			SendMessageTimeout(Progman, 0x052C, 0, 0, 0x0, 10000, NULL);
+
+			// SHELLDLL_DefView（アイコンを表示するウィンドウ）を探す。レイアウトにより
+			// 位置が異なるため2パターンを順に試す:
+			//   (1) いずれかのトップレベル WorkerW の子（古いレイアウト）
+			//   (2) Progman の直下（新しい Windows 11 のレイアウト）
+			HWND SHELLDLL_DefView = NULL;
+			HWND defViewHost = NULL;   // SHELLDLL_DefView の親（壁紙 WorkerW を探す基準）
 			HWND WorkerW = NULL;
-			SHELLDLL_DefView = NULL;
-			while (true)
+			while (NULL != (WorkerW = FindWindowEx(NULL, WorkerW, L"WorkerW", NULL)))
 			{
-				WorkerW = FindWindowEx(NULL, WorkerW, L"WorkerW", L"");
-				if (NULL == WorkerW)
-				{
-					SHELLDLL_DefView = NULL;
-					break;
-				}
-				SHELLDLL_DefView = FindWindowEx(WorkerW, NULL, L"SHELLDLL_DefView", L"");
-				if (NULL != SHELLDLL_DefView)
-				{
-					break;
-				}
+				SHELLDLL_DefView = FindWindowEx(WorkerW, NULL, L"SHELLDLL_DefView", NULL);
+				if (NULL != SHELLDLL_DefView) { defViewHost = WorkerW; break; }
+			}
+			if (NULL == SHELLDLL_DefView)
+			{
+				SHELLDLL_DefView = FindWindowEx(Progman, NULL, L"SHELLDLL_DefView", NULL);
+				defViewHost = Progman;
 			}
 			if (NULL == SHELLDLL_DefView)
 			{
@@ -153,14 +210,19 @@ namespace gd
 			}
 
 			// デスクトップの壁紙を表示するウィンドウハンドルの取得
-			result.wallpaper = NULL;
-			while (true)
+			if (defViewHost == Progman)
 			{
-				result.wallpaper = FindWindowEx(NULL, result.wallpaper, L"WorkerW", L"");
-				if (result.wallpaper == NULL) {
-					break;
+				// 新しいレイアウト: 壁紙は Progman 直下の WorkerW
+				result.wallpaper = FindWindowEx(Progman, NULL, L"WorkerW", NULL);
+			}
+			else
+			{
+				// 古いレイアウト: 親が Progman のトップレベル WorkerW が壁紙
+				result.wallpaper = NULL;
+				while (NULL != (result.wallpaper = FindWindowEx(NULL, result.wallpaper, L"WorkerW", NULL)))
+				{
+					if (GetParent(result.wallpaper) == Progman) break;
 				}
-				if (GetParent(result.wallpaper) == Progman) break;
 			}
 			if (NULL == result.wallpaper)
 			{
@@ -168,20 +230,16 @@ namespace gd
 			}
 
 			// 全てのタスクバーのウィンドウハンドルを取得
-			result.taskbars;
 			HWND buf = NULL;
 			// メインモニターのタスクバーを取得
-			while (true)
+			while (NULL != (buf = FindWindowEx(NULL, buf, L"Shell_TrayWnd", NULL)))
 			{
-				buf = FindWindowEx(NULL, buf, L"Shell_TrayWnd", NULL);
-				if (NULL == buf) break;
 				result.taskbars.push_back(buf);
 			}
 			// サブモニターのタスクバーを取得
-			while (true)
+			buf = NULL;
+			while (NULL != (buf = FindWindowEx(NULL, buf, L"Shell_SecondaryTrayWnd", NULL)))
 			{
-				buf = FindWindowEx(NULL, buf, L"Shell_SecondaryTrayWnd", NULL);
-				if (NULL == buf) break;
 				result.taskbars.push_back(buf);
 			}
 
@@ -191,6 +249,7 @@ namespace gd
 	private:
 		Result<DesktopHwnds> desktopHwnds;
 		bool firstUpdate = true;
+		HWND hiddenIconWindow = NULL;   // 透明化したアイコンのウィンドウ（終了時に復元する）
 
 		/**
 		 * ウィンドウを透明にする

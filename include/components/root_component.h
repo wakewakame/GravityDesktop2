@@ -25,10 +25,12 @@ namespace gd
 		virtual std::string getTitle() const override;
 		virtual SIZE getDefaultSize() const;
 		virtual DWORD getWindowStyle() const;
+		virtual DWORD getWindowExStyle() const;
 		virtual UINT getWindowClassStyle() const;
 		virtual HICON getIcon() const;
 		virtual void setGDWindow(Window* gdWindow) final;
 		virtual void setSize(int width, int height) final;
+		virtual void recreateSwapChain() final;
 		virtual double getFps() const;
 		virtual void closeWindow() final;
 

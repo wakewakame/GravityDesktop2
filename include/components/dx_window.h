@@ -41,6 +41,11 @@ namespace gd
 		void OnResuming();
 		void OnWindowSizeChanged(int width, int height);
 
+		// スワップチェーンを破棄して作り直す。
+		// (ウィンドウを最終的な親・スタイルにしてから呼ぶこと。Windows 11 24H2 で
+		//  アイコンの裏に描画する際、最終状態の窓に対して作り直す必要があるため)
+		void RecreateSwapChain();
+
 		// この関数にウィンドウメッセージが送られてくる
 		void OnWindowMessage(UINT message, WPARAM wParam, LPARAM lParam);
 

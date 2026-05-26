@@ -102,15 +102,22 @@ int gd::Windows::create(std::unique_ptr<RootComponent>&& rootComponent)
 
         // ウィンドウのクライアント領域のサイズから、ウィンドウ全体の領域のサイズを求める
         DWORD windowStyle = rootComponent->getWindowStyle();
+        DWORD windowExStyle = rootComponent->getWindowExStyle();
         AdjustWindowRect(&rc, windowStyle, FALSE);
 
         // ウィンドウを生成する
         HWND hWnd = CreateWindowExW(
-            0, wcex.lpszClassName, wWindowTitle, windowStyle,
+            windowExStyle, wcex.lpszClassName, wWindowTitle, windowStyle,
             CW_USEDEFAULT, CW_USEDEFAULT, rc.right - rc.left, rc.bottom - rc.top, nullptr, nullptr, wcex.hInstance,
             reinterpret_cast<LPVOID>(this)
         );
         if (!hWnd) { error(L"ウィンドウの生成に失敗しました。"); return 1; }
+
+        // WS_EX_LAYERED の場合は不透明(α=255)に設定する。
+        // レイヤードウィンドウは属性を設定しないと表示されない。また Windows 11 24H2 で
+        // アイコンの裏に描画するには、生成時からレイヤード+不透明にしておく必要がある
+        // (後から付与してもスワップチェーンが正しく合成されない)。
+        if (windowExStyle & WS_EX_LAYERED) { SetLayeredWindowAttributes(hWnd, 0, 255, LWA_ALPHA); }
 
         // ウィンドウの表示状態を設定する
         ShowWindow(hWnd, nCmdShow);
