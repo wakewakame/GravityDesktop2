@@ -11,6 +11,11 @@
 #include "desktop/capture.h"
 #include "hook.h"
 
+// Windows 8 以降の ex-style。古い SDK で未定義の場合に備える。
+#ifndef WS_EX_NOREDIRECTIONBITMAP
+#define WS_EX_NOREDIRECTIONBITMAP 0x00200000L
+#endif
+
 namespace gd
 {
 	class FakeDesktopComponent : public RootComponent
@@ -32,16 +37,29 @@ namespace gd
 			// フックを外す
 			removeHook();
 
-			// アイコン(SHELLDLL_DefView)を不透明に戻す
-			if (desktopHwnds.isErr || desktopHwnds.isNone) { return; }
-			show(GetParent(desktopHwnds.value.listview));
+			// 透明化したアイコンのウィンドウ（新旧でハンドルが異なる）を不透明に戻す
+			if (NULL != hiddenIconWindow) show(hiddenIconWindow);
 		}
 
 		DWORD getWindowStyle() const override final { return WS_POPUP | WS_CHILD; }
 
-		// Windows 11 24H2 でアイコンの裏に描画するには、ウィンドウを生成時から
-		// WS_EX_LAYERED にしておく必要がある（後から付与すると合成されない）。
-		DWORD getWindowExStyle() const override final { return WS_EX_LAYERED; }
+		// Windows 11 24H2 以降の "raised desktop" レイアウトかどうかを判定する。
+		// Progman に WS_EX_NOREDIRECTIONBITMAP が付いていれば新レイアウト（アイコンは
+		// Progman 直下の WS_EX_LAYERED 子、壁紙は Progman 直下の WorkerW）。付いていなければ
+		// 従来レイアウト（Win10 等。アイコン/壁紙は別のトップレベル WorkerW）。
+		static bool isRaisedDesktopLayout()
+		{
+			HWND progman = FindWindow(L"Progman", NULL);
+			if (NULL == progman) return false;
+			return (GetWindowLongPtr(progman, GWL_EXSTYLE) & WS_EX_NOREDIRECTIONBITMAP) != 0;
+		}
+
+		// 新レイアウトではアイコンの裏に描くために生成時から WS_EX_LAYERED が必要
+		// （後から付与すると合成されない）。従来レイアウトでは不要。
+		DWORD getWindowExStyle() const override final
+		{
+			return isRaisedDesktopLayout() ? WS_EX_LAYERED : 0;
+		}
 
 		void update(float elapsedTime, const gd::Mouse& mouse, const gd::Keyboard& keyboard) override
 		{
@@ -73,37 +91,57 @@ namespace gd
 			}
 
 			HWND progman = FindWindow(L"Progman", NULL);
-			HWND defView = GetParent(desktopHwnds.value.listview);   // SHELLDLL_DefView
 			HWND wallpaper = desktopHwnds.value.wallpaper;           // 壁紙を描く WorkerW
 
-			// Windows 11 24H2(build 26100+) でアイコンの裏に描画する手順。
-			// 自前の WS_EX_LAYERED 子ウィンドウを Progman 直下に置き、SHELLDLL_DefView の
-			// 下・壁紙 WorkerW の上に z-order する（Microsoft 公式回答 / Lively issue #2074）。
-			// ウィンドウは getWindowExStyle() により生成時から WS_EX_LAYERED になっている。
-
-			// 1) Progman 直下へ再ペアレントし、子ウィンドウにする
-			SetParent(hWnd, progman);
-			LONG_PTR style = GetWindowLongPtr(hWnd, GWL_STYLE);
-			SetWindowLongPtr(hWnd, GWL_STYLE, (style & ~WS_POPUP) | WS_CHILD);
-
-			// 2) 位置とサイズを壁紙ウィンドウに合わせる
+			// ウィンドウの位置とサイズを壁紙ウィンドウに合わせる（新旧共通）
 			const int dpiA = 96;
 			const int dpiB = GetDpiForWindow(wallpaper);
 			RECT rc; GetClientRect(wallpaper, &rc);
 			const SIZE sz{ (rc.right - rc.left) * dpiB / dpiA, (rc.bottom - rc.top) * dpiB / dpiA };
-			SetWindowPos(hWnd, NULL, 0, 0, sz.cx, sz.cy, SWP_NOZORDER | SWP_NOACTIVATE);
-			setSize(sz.cx, sz.cy);
 
-			// 3) ウィンドウが最終状態(再ペアレント済み・レイヤード)になったので
-			//    スワップチェーンを作り直す。これをしないと描画が合成されない。
-			recreateSwapChain();
+			if (isRaisedDesktopLayout())
+			{
+				// 【新レイアウト: Windows 11 24H2(build 26100+)】
+				// 自前の WS_EX_LAYERED 子ウィンドウを Progman 直下に置き、SHELLDLL_DefView の
+				// 下・壁紙 WorkerW の上に z-order する（Microsoft 公式回答 / Lively issue #2074）。
+				// ウィンドウは getWindowExStyle() により生成時から WS_EX_LAYERED になっている。
+				HWND defView = GetParent(desktopHwnds.value.listview);   // SHELLDLL_DefView
 
-			// 4) z-order: 自分を SHELLDLL_DefView の真下に、壁紙 WorkerW を自分の真下にする
-			SetWindowPos(hWnd, defView, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
-			SetWindowPos(wallpaper, hWnd, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+				// 1) Progman 直下へ再ペアレントし、子ウィンドウにする
+				SetParent(hWnd, progman);
+				LONG_PTR style = GetWindowLongPtr(hWnd, GWL_STYLE);
+				SetWindowLongPtr(hWnd, GWL_STYLE, (style & ~WS_POPUP) | WS_CHILD);
 
-			// 実際のデスクトップアイコン(SHELLDLL_DefView)を透明にして隠す
-			hide(defView);
+				// 2) サイズを合わせる
+				SetWindowPos(hWnd, NULL, 0, 0, sz.cx, sz.cy, SWP_NOZORDER | SWP_NOACTIVATE);
+				setSize(sz.cx, sz.cy);
+
+				// 3) 最終状態(再ペアレント済み・レイヤード)になったのでスワップチェーンを
+				//    作り直す。これをしないと描画が合成されない。
+				recreateSwapChain();
+
+				// 4) z-order: 自分を SHELLDLL_DefView の真下に、壁紙 WorkerW を自分の真下にする
+				SetWindowPos(hWnd, defView, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+				SetWindowPos(wallpaper, hWnd, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+
+				// 隠す対象は SHELLDLL_DefView（アイコン）
+				hiddenIconWindow = defView;
+			}
+			else
+			{
+				// 【従来レイアウト: Windows 10 等】
+				// 壁紙の WorkerW に再ペアレントして最背面に置く（従来どおりの実績ある方式）。
+				// この経路ではウィンドウは非レイヤードで、スワップチェーンの作り直しも不要。
+				SetParent(hWnd, wallpaper);
+				SetWindowPos(hWnd, HWND_BOTTOM, 0, 0, sz.cx, sz.cy, 0);
+				setSize(sz.cx, sz.cy);
+
+				// 隠す対象はアイコンの祖先ウィンドウ（アイコン専用 WorkerW）
+				hiddenIconWindow = GetAncestor(desktopHwnds.value.listview, GA_ROOTOWNER);
+			}
+
+			// 実際のデスクトップアイコンを透明にして隠す
+			hide(hiddenIconWindow);
 
 			// 壁紙ウィンドウにキーイベントやマウスイベントが届くようにする
 			EnableWindow(wallpaper, TRUE);
@@ -211,6 +249,7 @@ namespace gd
 	private:
 		Result<DesktopHwnds> desktopHwnds;
 		bool firstUpdate = true;
+		HWND hiddenIconWindow = NULL;   // 透明化したアイコンのウィンドウ（終了時に復元する）
 
 		/**
 		 * ウィンドウを透明にする
