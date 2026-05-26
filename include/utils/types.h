@@ -1,6 +1,6 @@
 /*
 
-‚±‚ê‚ÍƒvƒƒOƒ‰ƒ€‚Åg—p‚·‚éŠî–{“I‚ÈŒ^‚ğ‚Ü‚Æ‚ß‚½‚à‚Ì‚Å‚·B
+ã“ã‚Œã¯ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§ä½¿ç”¨ã™ã‚‹åŸºæœ¬çš„ãªå‹ã‚’ã¾ã¨ã‚ãŸã‚‚ã®ã§ã™ã€‚
 
 */
 
@@ -11,7 +11,7 @@
 namespace gd
 {
 	/**
-	 * ¸”s‚·‚é‰Â”\«‚Ì‚ ‚éŠÖ”ŒÄ‚Ño‚µ‚Ì–ß‚è’l‚Æ‚µ‚Äg—p‚·‚éŒ^‚Å‚·B
+	 * å¤±æ•—ã™ã‚‹å¯èƒ½æ€§ã®ã‚ã‚‹é–¢æ•°å‘¼ã³å‡ºã—ã®æˆ»ã‚Šå€¤ã¨ã—ã¦ä½¿ç”¨ã™ã‚‹å‹ã§ã™ã€‚
 	 */
 	template<typename T>
 	struct Result
@@ -20,10 +20,10 @@ namespace gd
 		Result(const T& value) : value(value), isNone(false) {}
 		virtual ~Result() {};
 
-		T value;                    // ŠÖ”‚Ì–ß‚è’l
-		bool isNone = true;         // Œ‹‰Ê‚ª‘¶İ‚µ‚È‚¯‚ê‚Îtrue‚É‚È‚é
-		bool isErr = false;         // ŠÖ”ŒÄ‚Ño‚µ‚ª¸”s‚·‚é‚Ætrue‚É‚È‚é
-		LPCWSTR description = L"";  // ¸”s‚Ìà–¾•¶
+		T value;                    // é–¢æ•°ã®æˆ»ã‚Šå€¤
+		bool isNone = true;         // çµæœãŒå­˜åœ¨ã—ãªã‘ã‚Œã°trueã«ãªã‚‹
+		bool isErr = false;         // é–¢æ•°å‘¼ã³å‡ºã—ãŒå¤±æ•—ã™ã‚‹ã¨trueã«ãªã‚‹
+		LPCWSTR description = L"";  // å¤±æ•—ã®èª¬æ˜æ–‡
 
 		static Result Ok(const T& value) { return Result{ value }; }
 		static Result None() { return Result{}; }

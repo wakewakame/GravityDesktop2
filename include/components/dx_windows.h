@@ -1,6 +1,6 @@
 /*
 
-����̓E�B���h�E�𐶐����邽�߂̃v���O�����ł��B
+これはウィンドウを生成するためのプログラムです。
 
 */
 
@@ -15,53 +15,53 @@ namespace gd
 	class RootComponent;
 
 	/**
-	 * �E�B���h�E�𐶐����邽�߂̊֐����܂Ƃ߂��N���X�ł��B
+	 * ウィンドウを生成するための関数をまとめたクラスです。
 	 */
 	class Windows
 	{
 	public:
 		/**
-		 * �R���X�g���N�^
-		 * @param hInstance �ʏ��wWinMain�̈����ɓn�����l���g�p����
-		 * @param nCmdShow �ʏ��wWinMain�̈����ɓn�����l���g�p����
+		 * コンストラクタ
+		 * @param hInstance 通常はwWinMainの引数に渡される値を使用する
+		 * @param nCmdShow 通常はwWinMainの引数に渡される値を使用する
 		 */
 		Windows(HINSTANCE hInstance, int nCmdShow);
 
 		virtual ~Windows();
 
 		/**
-		 * �E�B���h�E�𐶐����܂��B
-		 * @param T RootComponent�̔h���N���X
-		 * @param args... T�̃R���X�g���N�^�����ɓn���l
-		 * @return ���������0���Ԃ���A���s�����1�ȏ�̒l���Ԃ����
+		 * ウィンドウを生成します。
+		 * @param T RootComponentの派生クラス
+		 * @param args... Tのコンストラクタ引数に渡す値
+		 * @return 成功すると0が返され、失敗すると1以上の値が返される
 		 */
 		template<class T, class... Args>
 		int create(Args&&... args)
 		{
 			static_assert(
 				std::is_base_of<RootComponent, T>::value,
-				"�e���v���[�g�����Ɏw�肳�ꂽ�^��RootComponent�N���X���p�����Ă��܂���"
+				"テンプレート引数に指定された型がRootComponentクラスを継承していません"
 			);
 
-			// RootComponent�̃C���X�^���X�𐶐�����
+			// RootComponentのインスタンスを生成する
 			std::unique_ptr<RootComponent> rootComponent{
 				static_cast<RootComponent*>(new T(std::forward<Args>(args)...))
 			};
 
-			// �E�B���h�E���쐬����
+			// ウィンドウを作成する
 			return create(std::move(rootComponent));
 		}
 
 		/**
-		 * �`�悷�邽�߂Ƀ��[�v�������s���܂��B
-		 * �E�B���h�E��������܂ŁA���̊֐����Ԃ邱�Ƃ͂���܂���B
-		 * @return ���������0���Ԃ���A���s�����1�ȏ�̒l���Ԃ����
+		 * 描画するためにループ処理を行います。
+		 * ウィンドウが閉じられるまで、この関数が返ることはありません。
+		 * @return 成功すると0が返され、失敗すると1以上の値が返される
 		 */
 		int waitUntilExit();
 
 		/**
-		 * �G���[�p�̃_�C�A���O��\�����܂��B
-		 * @param description �G���[�̐�����
+		 * エラー用のダイアログを表示します。
+		 * @param description エラーの説明文
 		 */
 		static void error(LPCWSTR description);
 

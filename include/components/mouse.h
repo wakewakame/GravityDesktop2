@@ -1,6 +1,6 @@
 /*
 
-‚±‚ê‚Íƒ}ƒEƒXƒCƒxƒ“ƒg‚ğ’ŠÛ‰»‚·‚é‚½‚ß‚ÌƒvƒƒOƒ‰ƒ€‚Å‚·B
+ã“ã‚Œã¯ãƒã‚¦ã‚¹ã‚¤ãƒ™ãƒ³ãƒˆã‚’æŠ½è±¡åŒ–ã™ã‚‹ãŸã‚ã®ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§ã™ã€‚
 
 */
 
@@ -13,31 +13,31 @@ namespace gd
 {
 	struct Mouse
 	{
-		POINTS point  = {};       // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ìƒ}ƒEƒXÀ•W
-		POINTS point_ = {};       // 1ƒtƒŒ[ƒ€‘O‚Ìƒ}ƒEƒXÀ•WˆÏ
+		POINTS point  = {};       // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒã‚¦ã‚¹åº§æ¨™
+		POINTS point_ = {};       // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®ãƒã‚¦ã‚¹åº§æ¨™å§”
 
-		POINTS lDragStart;        // Œ»İ‚ÌƒtƒŒ[ƒ€‚ÌaLDragStart
+		POINTS lDragStart;        // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®aLDragStart
 
-		POINTS rDragStart;        // Œ»İ‚ÌƒtƒŒ[ƒ€‚ÌaRDragStart
+		POINTS rDragStart;        // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®aRDragStart
 
-		POINTS mDragStart;        // Œ»İ‚ÌƒtƒŒ[ƒ€‚ÌaMDragStart
+		POINTS mDragStart;        // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®aMDragStart
 
-		bool lPressed  = false;  // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì¶ƒNƒŠƒbƒN
-		bool lPressed_ = false;  // 1ƒtƒŒ[ƒ€‘O‚Ì¶ƒNƒŠƒbƒN
+		bool lPressed  = false;  // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å·¦ã‚¯ãƒªãƒƒã‚¯
+		bool lPressed_ = false;  // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®å·¦ã‚¯ãƒªãƒƒã‚¯
 
-		bool rPressed  = false;  // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì‰EƒNƒŠƒbƒN
-		bool rPressed_ = false;  // 1ƒtƒŒ[ƒ€‘O‚Ì‰EƒNƒŠƒbƒN
+		bool rPressed  = false;  // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å³ã‚¯ãƒªãƒƒã‚¯
+		bool rPressed_ = false;  // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®å³ã‚¯ãƒªãƒƒã‚¯
 
-		bool mPressed  = false;  // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì’†‰›ƒNƒŠƒbƒN
-		bool mPressed_ = false;  // 1ƒtƒŒ[ƒ€‘O‚Ì’†‰›ƒNƒŠƒbƒN
+		bool mPressed  = false;  // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ä¸­å¤®ã‚¯ãƒªãƒƒã‚¯
+		bool mPressed_ = false;  // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®ä¸­å¤®ã‚¯ãƒªãƒƒã‚¯
 
-		bool lDouble = false;    // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì¶ƒ_ƒuƒ‹ƒNƒŠƒbƒN
+		bool lDouble = false;    // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å·¦ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
 
-		bool rDouble = false;    // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì‰Eƒ_ƒuƒ‹ƒNƒŠƒbƒN
+		bool rDouble = false;    // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å³ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
 
-		bool mDouble = false;    // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì’†‰›ƒ_ƒuƒ‹ƒNƒŠƒbƒN
+		bool mDouble = false;    // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ä¸­å¤®ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
 
-		int zDelta = 0;          // Œ»İ‚ÌƒtƒŒ[ƒ€‚ÌƒzƒC[ƒ‹‚Ì‰ñ“]”
+		int zDelta = 0;          // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒ›ã‚¤ãƒ¼ãƒ«ã®å›è»¢æ•°
 
 		inline bool lClick()   const { return lPressed && (!lPressed_); }
 		inline bool lRelease() const { return (!lPressed) && lPressed_; }
@@ -57,66 +57,66 @@ namespace gd
 		void OnWindowMessage(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 
 		/**
-		 * Œ»İ‚ÌƒtƒŒ[ƒ€‚Å‚Ìƒ}ƒEƒX‚Ìó‘Ô‚ğXV‚·‚é
+		 * ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§ã®ãƒã‚¦ã‚¹ã®çŠ¶æ…‹ã‚’æ›´æ–°ã™ã‚‹
 		 */
 		void nextFrame();
 
 		/**
-		 * Œ»İ‚ÌƒtƒŒ[ƒ€‚É‚¨‚¯‚éƒ}ƒEƒX‚Ìó‘Ô‚ğæ“¾‚·‚é
-		 * @return Œ»İ‚ÌƒtƒŒ[ƒ€‚É‚¨‚¯‚éƒ}ƒEƒX‚Ìó‘Ô
+		 * ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã«ãŠã‘ã‚‹ãƒã‚¦ã‚¹ã®çŠ¶æ…‹ã‚’å–å¾—ã™ã‚‹
+		 * @return ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã«ãŠã‘ã‚‹ãƒã‚¦ã‚¹ã®çŠ¶æ…‹
 		 */
 		Mouse getMouseStatus() const;
 
 	private:
-		POINTS aMouse = {};       // ÅV‚Ìƒ}ƒEƒXÀ•W
-		POINTS bMouse = {};       // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ìƒ}ƒEƒXÀ•W
-		POINTS cMouse = {};       // 1ƒtƒŒ[ƒ€‘O‚Ìƒ}ƒEƒXÀ•WˆÏ
+		POINTS aMouse = {};       // æœ€æ–°ã®ãƒã‚¦ã‚¹åº§æ¨™
+		POINTS bMouse = {};       // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ãƒã‚¦ã‚¹åº§æ¨™
+		POINTS cMouse = {};       // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®ãƒã‚¦ã‚¹åº§æ¨™å§”
 
-		POINTS aLDragStart;       // ¶ƒhƒ‰ƒbƒO‚ğŠJn‚µ‚½“_‚Å‚Ìƒ}ƒEƒXÀ•W
-		POINTS bLDragStart;       // Œ»İ‚ÌƒtƒŒ[ƒ€‚ÌaLDragStart
+		POINTS aLDragStart;       // å·¦ãƒ‰ãƒ©ãƒƒã‚°ã‚’é–‹å§‹ã—ãŸæ™‚ç‚¹ã§ã®ãƒã‚¦ã‚¹åº§æ¨™
+		POINTS bLDragStart;       // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®aLDragStart
 
-		POINTS aRDragStart;       // ‰Eƒhƒ‰ƒbƒO‚ğŠJn‚µ‚½“_‚Å‚Ìƒ}ƒEƒXÀ•W
-		POINTS bRDragStart;       // Œ»İ‚ÌƒtƒŒ[ƒ€‚ÌaRDragStart
+		POINTS aRDragStart;       // å³ãƒ‰ãƒ©ãƒƒã‚°ã‚’é–‹å§‹ã—ãŸæ™‚ç‚¹ã§ã®ãƒã‚¦ã‚¹åº§æ¨™
+		POINTS bRDragStart;       // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®aRDragStart
 
-		POINTS aMDragStart;       // ’†‰›ƒhƒ‰ƒbƒO‚ğŠJn‚µ‚½“_‚Å‚Ìƒ}ƒEƒXÀ•W
-		POINTS bMDragStart;       // Œ»İ‚ÌƒtƒŒ[ƒ€‚ÌaMDragStart
+		POINTS aMDragStart;       // ä¸­å¤®ãƒ‰ãƒ©ãƒƒã‚°ã‚’é–‹å§‹ã—ãŸæ™‚ç‚¹ã§ã®ãƒã‚¦ã‚¹åº§æ¨™
+		POINTS bMDragStart;       // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®aMDragStart
 
-		bool aLPressed = false;  // ÅV‚Ì¶ƒNƒŠƒbƒN
-		bool bLPressed = false;  // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì¶ƒNƒŠƒbƒN
-		bool cLPressed = false;  // 1ƒtƒŒ[ƒ€‘O‚Ì¶ƒNƒŠƒbƒN
+		bool aLPressed = false;  // æœ€æ–°ã®å·¦ã‚¯ãƒªãƒƒã‚¯
+		bool bLPressed = false;  // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å·¦ã‚¯ãƒªãƒƒã‚¯
+		bool cLPressed = false;  // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®å·¦ã‚¯ãƒªãƒƒã‚¯
 
-		bool aRPressed = false;  // ÅV‚Ì‰EƒNƒŠƒbƒN
-		bool bRPressed = false;  // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì‰EƒNƒŠƒbƒN
-		bool cRPressed = false;  // 1ƒtƒŒ[ƒ€‘O‚Ì‰EƒNƒŠƒbƒN
+		bool aRPressed = false;  // æœ€æ–°ã®å³ã‚¯ãƒªãƒƒã‚¯
+		bool bRPressed = false;  // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å³ã‚¯ãƒªãƒƒã‚¯
+		bool cRPressed = false;  // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®å³ã‚¯ãƒªãƒƒã‚¯
 
-		bool aMPressed = false;  // ÅV‚Ì’†‰›ƒNƒŠƒbƒN
-		bool bMPressed = false;  // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì’†‰›ƒNƒŠƒbƒN
-		bool cMPressed = false;  // 1ƒtƒŒ[ƒ€‘O‚Ì’†‰›ƒNƒŠƒbƒN
+		bool aMPressed = false;  // æœ€æ–°ã®ä¸­å¤®ã‚¯ãƒªãƒƒã‚¯
+		bool bMPressed = false;  // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ä¸­å¤®ã‚¯ãƒªãƒƒã‚¯
+		bool cMPressed = false;  // 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®ä¸­å¤®ã‚¯ãƒªãƒƒã‚¯
 		
-		bool aLDouble = false;   // ÅV‚Ì¶ƒ_ƒuƒ‹ƒNƒŠƒbƒN
-		bool bLDouble = false;   // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì¶ƒ_ƒuƒ‹ƒNƒŠƒbƒN
+		bool aLDouble = false;   // æœ€æ–°ã®å·¦ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
+		bool bLDouble = false;   // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å·¦ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
 
-		bool aRDouble = false;   // ÅV‚Ì‰Eƒ_ƒuƒ‹ƒNƒŠƒbƒN
-		bool bRDouble = false;   // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì‰Eƒ_ƒuƒ‹ƒNƒŠƒbƒN
+		bool aRDouble = false;   // æœ€æ–°ã®å³ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
+		bool bRDouble = false;   // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å³ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
 
-		bool aMDouble = false;   // ÅV‚Ì’†‰›ƒ_ƒuƒ‹ƒNƒŠƒbƒN
-		bool bMDouble = false;   // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì’†‰›ƒ_ƒuƒ‹ƒNƒŠƒbƒN
+		bool aMDouble = false;   // æœ€æ–°ã®ä¸­å¤®ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
+		bool bMDouble = false;   // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®ä¸­å¤®ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯
 
-		int aZDelta = 0;         // ÅV‚ÌƒtƒŒ[ƒ€‚Ì‰ñ“]”
-		int bZDelta = 0;         // Œ»İ‚ÌƒtƒŒ[ƒ€‚Ì‰ñ“]”
+		int aZDelta = 0;         // æœ€æ–°ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å›è»¢æ•°
+		int bZDelta = 0;         // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®å›è»¢æ•°
 
 		bool isCaptured = false;
 
 		/**
-		 * ƒ}ƒEƒX‚ÌƒLƒƒƒvƒ`ƒƒ‚ğŠJn‚·‚é
-		 * Šù‚ÉƒLƒƒƒvƒ`ƒƒ‚ªŠJn‚³‚ê‚Ä‚¢‚éê‡‚ÍreleaseMouseCapture‚ğŒÄ‚Ño‚µ‚ÄƒLƒƒƒvƒ`ƒƒ‚ğI—¹‚·‚é
-		 * @return ¬Œ÷‚·‚ê‚Îtrue‚ª•Ô‚èA‚»‚êˆÈŠO(Šù‚ÉƒLƒƒƒvƒ`ƒƒ‚ªŠJn‚³‚ê‚Ä‚¢‚é‚È‚Ç)‚Å‚Ífalse‚ª•Ô‚é
+		 * ãƒã‚¦ã‚¹ã®ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’é–‹å§‹ã™ã‚‹
+		 * æ—¢ã«ã‚­ãƒ£ãƒ—ãƒãƒ£ãŒé–‹å§‹ã•ã‚Œã¦ã„ã‚‹å ´åˆã¯releaseMouseCaptureã‚’å‘¼ã³å‡ºã—ã¦ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’çµ‚äº†ã™ã‚‹
+		 * @return æˆåŠŸã™ã‚Œã°trueãŒè¿”ã‚Šã€ãã‚Œä»¥å¤–(æ—¢ã«ã‚­ãƒ£ãƒ—ãƒãƒ£ãŒé–‹å§‹ã•ã‚Œã¦ã„ã‚‹ãªã©)ã§ã¯falseãŒè¿”ã‚‹
 		 */
 		bool setMouseCapture(HWND hWnd);
 
 		/**
-		 * ƒ}ƒEƒX‚ÌƒLƒƒƒvƒ`ƒƒ‚ğ’â~‚·‚é
-		 * ‚»‚ÌÛ‚ÉaLPressedAaRPressedAaMPressed‚Éfalse‚ğİ’è‚·‚é
+		 * ãƒã‚¦ã‚¹ã®ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’åœæ­¢ã™ã‚‹
+		 * ãã®éš›ã«aLPressedã€aRPressedã€aMPressedã«falseã‚’è¨­å®šã™ã‚‹
 		 */
 		void releaseMouseCapture();
 	};

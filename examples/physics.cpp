@@ -11,16 +11,16 @@ using namespace gd;
 
 class CustomComponent : public RootComponent {
 public:
-	// •¨—‰‰Z‚Ì‹óŠÔ
+	// ç‰©ç†æ¼”ç®—ã®ç©ºé–“
 	PhysicsWorld world;
 
-	// ‹óŠÔ’†‚ÌƒIƒuƒWƒFƒNƒg
+	// ç©ºé–“ä¸­ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	std::list<PhysicsObj> obj;
 
-	// ƒhƒ‰ƒbƒO’†‚ÌƒIƒuƒWƒFƒNƒg
+	// ãƒ‰ãƒ©ãƒƒã‚°ä¸­ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ
 	PhysicsPicker drag_picker;
 
-	// ƒEƒBƒ“ƒhƒEƒŠƒTƒCƒY
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒªã‚µã‚¤ã‚ºæ™‚
     int width, height;
     void resize(int width, int height) override {
 		this->width = width; this->height = height;
@@ -30,7 +30,7 @@ public:
     void init(gd::Graph& graph) override {
         RootComponent::init(graph);
 
-		// ƒIƒuƒWƒFƒNƒg‚Ì¶¬
+		// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç”Ÿæˆ
 		for (int i = 0; i < 9; i++) {
 			obj.emplace_back(world.createObj(
 				70.0f * i, 10.0f, 60.0f, 100.0f, PhysicsObjType::DYNAMIC
@@ -45,10 +45,10 @@ public:
 
 		this->mouse = mouse.point;
 
-        // Œ»İ‚ÌƒtƒŒ[ƒ€ƒŒ[ƒg‚ğPhysicsWorld‚É“`‚¦‚é
+        // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆã‚’PhysicsWorldã«ä¼ãˆã‚‹
         world.setFps(getFps());
 
-		// ƒhƒ‰ƒbƒOˆ—
+		// ãƒ‰ãƒ©ãƒƒã‚°å‡¦ç†
 		if (mouse.lRelease()) drag_picker.reset();
 		if (mouse.lClick()) for (auto& o : obj) {
 			if (o->isHit(mouse.point.x, mouse.point.y)) {
@@ -58,7 +58,7 @@ public:
 		}
 		if (drag_picker) drag_picker->setPosition(mouse.point.x, mouse.point.y);
 
-		// •¨—‰‰Z
+		// ç‰©ç†æ¼”ç®—
 		world.update(60.0f);
 	}
 
@@ -68,14 +68,14 @@ public:
         graph.fill(0xF0F0F0, 0xFF);
         graph.rect(0, 0, width, height, 0.0f);
 
-		// ƒIƒuƒWƒFƒNƒg”•ªƒ‹[ƒv
+		// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆæ•°åˆ†ãƒ«ãƒ¼ãƒ—
 		for (auto& o : obj) {
-			// F‚Ìw’è
+			// è‰²ã®æŒ‡å®š
 			if (drag_picker && o == drag_picker->getObj()) graph.fill(0xFF00FF, 0x7F);
 			else if (o->isHit(mouse.x, mouse.y)) graph.fill(0xFF00FF, 0xFF);
 			else graph.fill(0x404040, 0xFF);
 
-			// lŠpŒ`‚Ì•`‰æ
+			// å››è§’å½¢ã®æç”»
 			float r = o->getAngle();
 			float x = o->getSize().x * 0.5;
 			float y = o->getSize().y * 0.5;

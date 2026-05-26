@@ -26,7 +26,7 @@ void gd::KeyboardProcess::OnWindowMessage(HWND hWnd, UINT message, WPARAM wParam
 
 void gd::KeyboardProcess::nextFrame()
 {
-	// キー入力を更新
+	// 繧ｭ繝ｼ蜈･蜉帙ｒ譖ｴ譁ｰ
 	cKeys = bKeys;
 	bKeys = aKeys;
 }

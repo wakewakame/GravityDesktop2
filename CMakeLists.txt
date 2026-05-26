@@ -23,6 +23,7 @@ add_library(hook SHARED
 
 )
 target_include_directories(hook PRIVATE ${PROJECT_SOURCE_DIR})
+target_compile_options(hook PRIVATE /utf-8)
 
 # 全てのcppファイルを再帰的に検索する
 file(GLOB_RECURSE ALL_CPP_FILES ${PROJECT_SOURCE_DIR}/src/*.cpp)
@@ -77,6 +78,9 @@ macro(gd_make_app)
 	)
 
 	target_compile_options("${ARG_APP_NAME}" PRIVATE
+
+		# ソース/実行文字コードを UTF-8 にする (ソースは全て UTF-8 で保存)
+		/utf-8
 
 		/permissive- /Zc:__cplusplus
 

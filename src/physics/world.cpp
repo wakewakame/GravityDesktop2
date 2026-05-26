@@ -13,7 +13,7 @@ PhysicsObj_::PhysicsObj_(
 )
 	: world(world), size(size), status(status)
 {
-	// ‹éŒ`‚Ì¶¬
+	// çŸ©å½¢ã®ç”Ÿæˆ
 	b2BodyDef bodyDef;
 	bodyDef.type =
 		(PhysicsObjType::STATIC  == type) ? b2_staticBody   :
@@ -36,7 +36,7 @@ PhysicsObj_::PhysicsObj_(
 
 PhysicsObj_::~PhysicsObj_()
 {
-	destroy();  // ‹éŒ`‚Ìíœ
+	destroy();  // çŸ©å½¢ã®å‰Šé™¤
 }
 
 void PhysicsObj_::destroy()
@@ -48,12 +48,12 @@ void PhysicsObj_::destroy()
 
 void PhysicsObj_::spring(float x, float y, float stiffness, float damping)
 {
-	// ƒIƒuƒWƒFƒNƒg‚ÌÀ•W‚©‚çˆÚ“®‚Ì–Ú•W“_‚Ü‚Å‚ÌƒxƒNƒgƒ‹
+	// ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®åº§æ¨™ã‹ã‚‰ç§»å‹•ã®ç›®æ¨™ç‚¹ã¾ã§ã®ãƒ™ã‚¯ãƒˆãƒ«
 	b2Vec2 acceleration = b2Vec2{ x / status->pixel_per_meter, y / status->pixel_per_meter } - body->GetPosition();
-	acceleration *= stiffness;                            // ƒoƒl‚É‚æ‚é„i—Í
-	acceleration -= damping * body->GetLinearVelocity();  // ƒ_ƒ“ƒp[‚É‚æ‚é’ïR—Í
-	acceleration -= body->GetWorld()->GetGravity();       // d—Í‚Ì‰e‹¿‚ğ–³‹
-	// —Í‚Ì“K‰
+	acceleration *= stiffness;                            // ãƒãƒã«ã‚ˆã‚‹æ¨é€²åŠ›
+	acceleration -= damping * body->GetLinearVelocity();  // ãƒ€ãƒ³ãƒ‘ãƒ¼ã«ã‚ˆã‚‹æŠµæŠ—åŠ›
+	acceleration -= body->GetWorld()->GetGravity();       // é‡åŠ›ã®å½±éŸ¿ã‚’ç„¡è¦–
+	// åŠ›ã®é©å¿œ
 	body->ApplyForce(body->GetMass() * acceleration, body->GetPosition(), true);
 }
 
@@ -62,9 +62,9 @@ b2Vec2 PhysicsObj_::getPosition() const { return status->pixel_per_meter * body-
 b2Vec2 PhysicsObj_::getSize() const { return size; }
 
 float PhysicsObj_::getAngle() const {
-	// ‰ñ“]‚ğƒXƒ€[ƒY‚É0‚É‹ß‚Ã‚¯‚é‚Æ‚«‚É
-	// Šp“x‚ª 0 <= angle < 2pi ‚¾‚Æ“®‚«‚ª•s©‘R‚É‚È‚é‚Ì‚Å
-	// -pi <= angle < pi ‚Ì”ÍˆÍ‚É•ÏŠ·‚·‚é
+	// å›è»¢ã‚’ã‚¹ãƒ ãƒ¼ã‚ºã«0ã«è¿‘ã¥ã‘ã‚‹ã¨ãã«
+	// è§’åº¦ãŒ 0 <= angle < 2pi ã ã¨å‹•ããŒä¸è‡ªç„¶ã«ãªã‚‹ã®ã§
+	// -pi <= angle < pi ã®ç¯„å›²ã«å¤‰æ›ã™ã‚‹
 	static const float pi2 = acos(-1.0f) * 2.0f;
 	float angle = body->GetAngle();
 	angle = angle - pi2 * std::floor(angle / pi2 + 0.5);
@@ -133,10 +133,10 @@ void PhysicsPicker_::destroy() {
 	if (targetObj) targetObj.reset();
 
 	/*
-		ƒƒ‚
-		b2Joint‚ÉŒq‚°‚Ä‚¢‚éb2Body‚Ì‚¤‚¿1‚Â‚Å‚àdestroy‚³‚ê‚é‚Æ
-		Œq‚ª‚Á‚Ä‚¢‚éb2Joint‚à©“®“I‚Édestroy‚³‚ê‚éB
-		Box2D‚ÍŒ«‚¢B
+		ãƒ¡ãƒ¢
+		b2Jointã«ç¹‹ã’ã¦ã„ã‚‹b2Bodyã®ã†ã¡1ã¤ã§ã‚‚destroyã•ã‚Œã‚‹ã¨
+		ç¹‹ãŒã£ã¦ã„ã‚‹b2Jointã‚‚è‡ªå‹•çš„ã«destroyã•ã‚Œã‚‹ã€‚
+		Box2Dã¯è³¢ã„ã€‚
 	*/
 }
 void PhysicsPicker_::setPosition(float x, float y) {
@@ -149,16 +149,16 @@ PhysicsWorld::PhysicsWorld(float fps, float pixel_per_meter)
 	: world(std::make_shared<b2World>(b2Vec2{ 0.0f, 0.0f }))
 {
 	status = std::make_shared<PhysicsWorldStatus_>(fps, pixel_per_meter);
-	// ‰æ–ÊƒTƒCƒY‚ğİ’è
+	// ç”»é¢ã‚µã‚¤ã‚ºã‚’è¨­å®š
 	resizeWorld(640.0f, 480.0f);
 }
 
 void PhysicsWorld::resizeWorld(float width, float height)
 {
-	// Šù‘¶‚Ì•Ç‚ğíœ
+	// æ—¢å­˜ã®å£ã‚’å‰Šé™¤
 	walls.clear();
 
-	// ‘S‚Ä‚Ì“®“IƒIƒuƒWƒFƒNƒg‚ªƒŠƒTƒCƒYŒã‚Ì”ÍˆÍ“à‚Éû‚Ü‚é‚æ‚¤‚ÉÄ”z’u
+	// å…¨ã¦ã®å‹•çš„ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒãƒªã‚µã‚¤ã‚ºå¾Œã®ç¯„å›²å†…ã«åã¾ã‚‹ã‚ˆã†ã«å†é…ç½®
 	b2Body* b = world->GetBodyList();
 	b2Vec2 size{ width / status->pixel_per_meter, height / status->pixel_per_meter };
 	while (b) {
@@ -173,15 +173,15 @@ void PhysicsWorld::resizeWorld(float width, float height)
 		b = b->GetNext();
 	}
 
-	// ¶‰Eã‰º‚Ì•Ç‚Ì¶¬
-	const float wallThickness = 10.0f;                      // •Ç‚ÌŒú‚İ
-	const PhysicsObjType objType = PhysicsObjType::STATIC;  // ƒIƒuƒWƒFƒNƒg‚Ìƒ^ƒCƒv
+	// å·¦å³ä¸Šä¸‹ã®å£ã®ç”Ÿæˆ
+	const float wallThickness = 10.0f;                      // å£ã®åšã¿
+	const PhysicsObjType objType = PhysicsObjType::STATIC;  // ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ã‚¿ã‚¤ãƒ—
 	walls.emplace_back(createObj(-wallThickness, 0.0f          , wallThickness, height        , objType));
 	walls.emplace_back(createObj(width         , 0.0f          , wallThickness, height        , objType)); 
 	walls.emplace_back(createObj(0.0f          , -wallThickness, width        , wallThickness , objType)); 
 	walls.emplace_back(createObj(0.0f          , height        , width        , wallThickness , objType)); 
 
-	// ’n‹…‚Æ“¯‚¶d—Í‚ğİ’è
+	// åœ°çƒã¨åŒã˜é‡åŠ›ã‚’è¨­å®š
 	setEarthGravity();
 }
 
@@ -221,7 +221,7 @@ PhysicsPicker PhysicsWorld::createPicker(PhysicsObj& obj, float x, float y)
 
 void PhysicsWorld::wakeUpAll()
 {
-	// ‘S‚Ä‚Ì“®“IƒIƒuƒWƒFƒNƒg‚ªƒŠƒTƒCƒYŒã‚Ì”ÍˆÍ“à‚Éû‚Ü‚é‚æ‚¤‚ÉÄ”z’u
+	// å…¨ã¦ã®å‹•çš„ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒãƒªã‚µã‚¤ã‚ºå¾Œã®ç¯„å›²å†…ã«åã¾ã‚‹ã‚ˆã†ã«å†é…ç½®
 	b2Body* b = world->GetBodyList();
 	while (b) {
 		if (b2_dynamicBody == b->GetType()) {

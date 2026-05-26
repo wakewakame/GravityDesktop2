@@ -11,70 +11,70 @@ using namespace gd;
 class CustomComponent : public RootComponent
 {
 public:
-    // ƒEƒBƒ“ƒhƒE‚Ì•`‰æ”ÍˆÍ
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®æç”»ç¯„å›²
     int width, height;
 
-    // ƒ}ƒEƒXÀ•W
+    // ãƒã‚¦ã‚¹åº§æ¨™
     int mouseX, mouseY;
 
-    // ‰Šú‰»‚ÉŒÄ‚Ño‚³‚ê‚éƒƒ\ƒbƒh
+    // åˆæœŸåŒ–æ™‚ã«å‘¼ã³å‡ºã•ã‚Œã‚‹ãƒ¡ã‚½ãƒƒãƒ‰
     void init(gd::Graph& graph) override
     {
         RootComponent::init(graph);
     }
 
-    // ˆê’è‚ÌƒtƒŒ[ƒ€ƒŒ[ƒg‚ÅŒÄ‚Ño‚³‚ê‚éƒƒ\ƒbƒh
+    // ä¸€å®šã®ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆã§å‘¼ã³å‡ºã•ã‚Œã‚‹ãƒ¡ã‚½ãƒƒãƒ‰
     void update(float elapsedTime, const gd::Mouse& mouse, const gd::Keyboard& keyboard) override
     {
         RootComponent::update(elapsedTime, mouse, keyboard);
 
-        // I—¹‚ÌƒVƒ‡[ƒgƒJƒbƒgƒL[
+        // çµ‚äº†ã®ã‚·ãƒ§ãƒ¼ãƒˆã‚«ãƒƒãƒˆã‚­ãƒ¼
         if (
-            keyboard.keys.count(VK_ESCAPE) ||  // 'Esc'ƒL[
-            keyboard.keys.count(0x51)          // 'Q'ƒL[
+            keyboard.keys.count(VK_ESCAPE) ||  // 'Esc'ã‚­ãƒ¼
+            keyboard.keys.count(0x51)          // 'Q'ã‚­ãƒ¼
         )
         {
-            // ƒGƒ‰[‚ª‹N‚«‚½‚Æ‚«‚Éƒ_ƒCƒAƒƒO‚ğo‚·‚±‚Æ‚ª‚Å‚«‚é
-            gd::Windows::error(L"I—¹‚µ‚Ü‚·B");
+            // ã‚¨ãƒ©ãƒ¼ãŒèµ·ããŸã¨ãã«ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’å‡ºã™ã“ã¨ãŒã§ãã‚‹
+            gd::Windows::error(L"çµ‚äº†ã—ã¾ã™ã€‚");
             closeWindow();
         }
 
-        // ƒ}ƒEƒXÀ•W
+        // ãƒã‚¦ã‚¹åº§æ¨™
         mouseX = mouse.point.x;
         mouseY = mouse.point.y;
     }
 
-    // ‰æ–Ê‚É•`‰æ‚·‚éˆ—‚ğs‚¤ƒƒ\ƒbƒh
+    // ç”»é¢ã«æç”»ã™ã‚‹å‡¦ç†ã‚’è¡Œã†ãƒ¡ã‚½ãƒƒãƒ‰
     void render(gd::Graph& graph) override
     {
         RootComponent::render(graph);
 
-        // ‡¬ƒ‚[ƒh‚È‚Ç‚Ìw’è
+        // åˆæˆãƒ¢ãƒ¼ãƒ‰ãªã©ã®æŒ‡å®š
         graph.setRenderMode(BlendMode::AlphaBlend1, DepthMode::DepthNone, RasterizerMode::CullNone);
 
-        // ”wŒi‚ğƒŠƒZƒbƒg
+        // èƒŒæ™¯ã‚’ãƒªã‚»ãƒƒãƒˆ
         graph.fill(0xFFFFFF, 0xFF);
         graph.rect(0, 0, width, height, 0.0f);
 
-        // ƒ}ƒEƒXÀ•W‚É}Œ`‚ğ•`‰æ
+        // ãƒã‚¦ã‚¹åº§æ¨™ã«å›³å½¢ã‚’æç”»
         graph.fill(0xFF00FF, 0xFF);
         graph.stroke(0x000000, 0x7F);
         graph.ellipse(mouseX, mouseY, 100.f, 10.f, 32);
     }
 
-	// ƒEƒBƒ“ƒhƒE‚Ìì¬AƒŠƒTƒCƒY‚ÉŒÄ‚Ño‚³‚ê‚éƒƒ\ƒbƒh
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ä½œæˆæ™‚ã€ãƒªã‚µã‚¤ã‚ºæ™‚ã«å‘¼ã³å‡ºã•ã‚Œã‚‹ãƒ¡ã‚½ãƒƒãƒ‰
     void resize(int width, int height) override {
         this->width = width;
         this->height = height;
     }
 
-    // update‚ğŒÄ‚Ño‚·hƒtƒŒ[ƒ€ƒŒ[ƒg‚ğw’è‚·‚é
+    // updateã‚’å‘¼ã³å‡ºã™hãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆã‚’æŒ‡å®šã™ã‚‹
     double getFps() const override { return 60.0; }
 };
 
 int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPWSTR lpCmdLine, _In_ int nCmdShow)
 {
-    // Œ»İ‚ÌƒXƒŒƒbƒh‚ÅCOMƒ‰ƒCƒuƒ‰ƒŠ‚ğg—p‚·‚é‚±‚Æ‚ğéŒ¾‚·‚é
+    // ç¾åœ¨ã®ã‚¹ãƒ¬ãƒƒãƒ‰ã§COMãƒ©ã‚¤ãƒ–ãƒ©ãƒªã‚’ä½¿ç”¨ã™ã‚‹ã“ã¨ã‚’å®£è¨€ã™ã‚‹
     Microsoft::WRL::Wrappers::RoInitializeWrapper initWrapper{RO_INIT_SINGLETHREADED};
     if (!SUCCEEDED(initWrapper)) return 3;
 
@@ -82,11 +82,11 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, 
 
     gd::Windows windows{ hInstance, nCmdShow };
 
-    // ƒEƒBƒ“ƒhƒE‚ğ2‚Âì‚é
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’2ã¤ä½œã‚‹
     ret = windows.create<CustomComponent>(); if (ret) return 1;
     ret = windows.create<CustomComponent>(); if (ret) return 1;
 
-    // ‘S‚Ä‚ÌƒEƒBƒ“ƒhƒE‚ª•Â‚¶‚é‚Ü‚Å‘Ò‹@‚·‚é
+    // å…¨ã¦ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒé–‰ã˜ã‚‹ã¾ã§å¾…æ©Ÿã™ã‚‹
     ret = windows.waitUntilExit();
 
     return ret;

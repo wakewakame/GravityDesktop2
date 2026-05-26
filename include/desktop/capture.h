@@ -1,6 +1,6 @@
 /*
 
-‚±‚ê‚Í”CˆÓ‚ÌƒEƒBƒ“ƒhƒE‚ğƒLƒƒƒvƒ`ƒƒ‚·‚é‚½‚ß‚ÌƒvƒƒOƒ‰ƒ€‚Å‚·B
+ã“ã‚Œã¯ä»»æ„ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ã‚­ãƒ£ãƒ—ãƒãƒ£ã™ã‚‹ãŸã‚ã®ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§ã™ã€‚
 
 */
 
@@ -11,7 +11,7 @@
 namespace gd
 {
 	/**
-	 * ”CˆÓ‚ÌƒEƒBƒ“ƒhƒE‚ğƒLƒƒƒvƒ`ƒƒ‚·‚éƒNƒ‰ƒX
+	 * ä»»æ„ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ã‚­ãƒ£ãƒ—ãƒãƒ£ã™ã‚‹ã‚¯ãƒ©ã‚¹
 	 */
 	class Capture
 	{
@@ -19,25 +19,25 @@ namespace gd
 		Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> shaderResourceView;
 		Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> shaderResourceViewBackup;
 
-		// ƒEƒBƒ“ƒhƒE‚ğƒLƒƒƒvƒ`ƒƒ‚·‚éWin32‚Ì”ñŒöŠJŠÖ”‚Ö‚Ìƒ|ƒCƒ“ƒ^
+		// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ã‚­ãƒ£ãƒ—ãƒãƒ£ã™ã‚‹Win32ã®éå…¬é–‹é–¢æ•°ã¸ã®ãƒã‚¤ãƒ³ã‚¿
 		using DwmGetDxSharedSurface = BOOL(WINAPI*)(HWND, HANDLE*, UINT64*, DXGI_FORMAT*, DWORD*, UINT64*);
 
 	public:
 		/**
-		 * ƒLƒƒƒvƒ`ƒƒ‚ğŠJn‚µ‚Ü‚·
-		 * @param d3dContext Direct3D‚ÌƒRƒ“ƒeƒLƒXƒg
-		 * @param ƒLƒƒƒvƒ`ƒƒ‚·‚éƒEƒBƒ“ƒhƒE‚Ìƒnƒ“ƒhƒ‹
+		 * ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’é–‹å§‹ã—ã¾ã™
+		 * @param d3dContext Direct3Dã®ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆ
+		 * @param ã‚­ãƒ£ãƒ—ãƒãƒ£ã™ã‚‹ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ãƒãƒ³ãƒ‰ãƒ«
 		 */
 		bool start(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& d3dContext, HWND target)
 		{
-			// ID3D11Device‚ğæ“¾‚·‚é
+			// ID3D11Deviceã‚’å–å¾—ã™ã‚‹
 			Microsoft::WRL::ComPtr<ID3D11Device> m_d3dDevice;
 			d3dContext->GetDevice(&m_d3dDevice);
 
-			// ƒEƒBƒ“ƒhƒE‚Ì•\–Ê‚Ö‚Ì‹¤—Lƒnƒ“ƒhƒ‹
+			// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®è¡¨é¢ã¸ã®å…±æœ‰ãƒãƒ³ãƒ‰ãƒ«
 			HANDLE phSurface;
 
-			// ƒOƒ‰ƒtƒBƒbƒNƒXƒAƒ_ƒvƒ^æ“¾
+			// ã‚°ãƒ©ãƒ•ã‚£ãƒƒã‚¯ã‚¹ã‚¢ãƒ€ãƒ—ã‚¿å–å¾—
 			Microsoft::WRL::ComPtr<IDXGIDevice1> dxgiDevice;
 			Microsoft::WRL::ComPtr<IDXGIAdapter> dxgiAdapter;
 			DXGI_ADAPTER_DESC desc{};
@@ -50,24 +50,24 @@ namespace gd
 
 
 			/*
-			ƒƒ‚
-			dll‚Ì“Ç‚İ‚İ‚É‚Í’ÊíLoadLibrary()‚Åƒnƒ“ƒhƒ‹‚ğæ“¾‚µAg‚¢I‚í‚Á‚½‚çFreeLibrary()‚Åƒnƒ“ƒhƒ‹‚ğ‰ğ•ú‚·‚éB
-			‚µ‚©‚µAuser32.dll‚ÍƒEƒBƒ“ƒhƒE‚Ì¶¬‚É•K—v‚È‚Ì‚ÅAƒvƒƒOƒ‰ƒ€‚Ì‹N“®‚É‚ÍŠù‚Éuser32.dll‚Í“Ç‚İ‚Ü‚ê‚Ä‚¢‚é‚Í‚¸‚Å‚ ‚éB
-			‚»‚Ì‚½‚ßA‚±‚±‚Å‚Íuser32.dll‚Ìƒnƒ“ƒhƒ‹‚Ìæ“¾‚É‚ÍGetModuleHandleW‚ğg—p‚µ‚½B
-			‚Ü‚½A‚±‚Ìƒnƒ“ƒhƒ‹‚Í©•ª‚ÅLoadLibrary()‚µ‚Ä¶¬‚µ‚½ƒnƒ“ƒhƒ‹‚Å‚Í‚È‚¢‚½‚ßAFreeLibrary()‚·‚é•K—v‚Í‚È‚¢B
+			ãƒ¡ãƒ¢
+			dllã®èª­ã¿è¾¼ã¿ã«ã¯é€šå¸¸LoadLibrary()ã§ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—ã—ã€ä½¿ã„çµ‚ã‚ã£ãŸã‚‰FreeLibrary()ã§ãƒãƒ³ãƒ‰ãƒ«ã‚’è§£æ”¾ã™ã‚‹ã€‚
+			ã—ã‹ã—ã€user32.dllã¯ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ç”Ÿæˆã«å¿…è¦ãªã®ã§ã€ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã®èµ·å‹•æ™‚ã«ã¯æ—¢ã«user32.dllã¯èª­ã¿è¾¼ã¾ã‚Œã¦ã„ã‚‹ã¯ãšã§ã‚ã‚‹ã€‚
+			ãã®ãŸã‚ã€ã“ã“ã§ã¯user32.dllã®ãƒãƒ³ãƒ‰ãƒ«ã®å–å¾—ã«ã¯GetModuleHandleWã‚’ä½¿ç”¨ã—ãŸã€‚
+			ã¾ãŸã€ã“ã®ãƒãƒ³ãƒ‰ãƒ«ã¯è‡ªåˆ†ã§LoadLibrary()ã—ã¦ç”Ÿæˆã—ãŸãƒãƒ³ãƒ‰ãƒ«ã§ã¯ãªã„ãŸã‚ã€FreeLibrary()ã™ã‚‹å¿…è¦ã¯ãªã„ã€‚
 			*/
 
-			// DwmGetDxSharedSurfaceŠÖ”‚Ìæ“¾
+			// DwmGetDxSharedSurfaceé–¢æ•°ã®å–å¾—
 			static HMODULE user32dll = GetModuleHandleW(L"user32.dll");
 			assert(user32dll);
 			static DwmGetDxSharedSurface getSurface = (DwmGetDxSharedSurface)GetProcAddress(user32dll, "DwmGetDxSharedSurface");
 			if (NULL == getSurface)
 			{
-				Windows::error(L"DwmGetDxSharedSurfaceŠÖ”‚Ìæ“¾‚É¸”s‚µ‚Ü‚µ‚½B");
+				Windows::error(L"DwmGetDxSharedSurfaceé–¢æ•°ã®å–å¾—ã«å¤±æ•—ã—ã¾ã—ãŸã€‚");
 				return 1;
 			}
 
-			// DwmGetDxSharedSurfaceŠÖ”‚ÌÀs
+			// DwmGetDxSharedSurfaceé–¢æ•°ã®å®Ÿè¡Œ
 			DXGI_FORMAT pFmtWindow;;
 			ULONG pPresentFlags;
 			ULONGLONG pWin32kUpdateId;
@@ -76,22 +76,22 @@ namespace gd
 			pWin32kUpdateId = 0;
 			if (getSurface(target, &phSurface, &adapterLuid, &pFmtWindow, &pPresentFlags, &pWin32kUpdateId) == 0)
 			{
-				Windows::error(L"DwmGetDxSharedSurfaceŠÖ”‚ÌŒÄ‚Ño‚µ‚É¸”s‚µ‚Ü‚µ‚½B");
+				Windows::error(L"DwmGetDxSharedSurfaceé–¢æ•°ã®å‘¼ã³å‡ºã—ã«å¤±æ•—ã—ã¾ã—ãŸã€‚");
 				return 1;
 			}
 
-			// ‹¤—LƒŠƒ\[ƒX‚ÉƒAƒNƒZƒX‚Å‚«‚é‚æ‚¤‚É‚·‚é
+			// å…±æœ‰ãƒªã‚½ãƒ¼ã‚¹ã«ã‚¢ã‚¯ã‚»ã‚¹ã§ãã‚‹ã‚ˆã†ã«ã™ã‚‹
 			Microsoft::WRL::ComPtr<ID3D11Resource> resource;
 			DX::ThrowIfFailed(m_d3dDevice->OpenSharedResource(phSurface, IID_PPV_ARGS(&resource)));
 
-			// æ“¾‚µ‚½ƒŠƒ\[ƒX‚ğƒeƒNƒXƒ`ƒƒ‚É•ÏŠ·
+			// å–å¾—ã—ãŸãƒªã‚½ãƒ¼ã‚¹ã‚’ãƒ†ã‚¯ã‚¹ãƒãƒ£ã«å¤‰æ›
 			Microsoft::WRL::ComPtr<ID3D11Texture2D> renderTarget;
 			DX::ThrowIfFailed(resource->QueryInterface(IID_PPV_ARGS(&renderTarget)));
 
-			// ƒVƒF[ƒ_ƒŠƒ\[ƒXƒrƒ…[‚Ì¶¬
+			// ã‚·ã‚§ãƒ¼ãƒ€ãƒªã‚½ãƒ¼ã‚¹ãƒ“ãƒ¥ãƒ¼ã®ç”Ÿæˆ
 			DX::ThrowIfFailed(m_d3dDevice->CreateShaderResourceView(renderTarget.Get(), NULL, &shaderResourceView));
 
-			// ƒeƒNƒXƒ`ƒƒ‚ÌƒoƒbƒNƒAƒbƒv¶¬
+			// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã®ãƒãƒƒã‚¯ã‚¢ãƒƒãƒ—ç”Ÿæˆ
 			Microsoft::WRL::ComPtr<ID3D11Texture2D> renderTargetBackup;
 			D3D11_TEXTURE2D_DESC renderTargetDesk;
 			renderTarget->GetDesc(&renderTargetDesk);
@@ -99,12 +99,12 @@ namespace gd
 			d3dContext->CopyResource(renderTargetBackup.Get(), renderTarget.Get());
 			DX::ThrowIfFailed(m_d3dDevice->CreateShaderResourceView(renderTargetBackup.Get(), NULL, &shaderResourceViewBackup));
 
-			// ˆ—I—¹
+			// å‡¦ç†çµ‚äº†
 			return 0;
 		}
 
 		/**
-		 * ÅV‚ÌƒLƒƒƒvƒ`ƒƒ‚ğæ“¾‚µ‚Ü‚·
+		 * æœ€æ–°ã®ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’å–å¾—ã—ã¾ã™
 		 */
 		inline Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>& getImage()
 		{
@@ -112,7 +112,7 @@ namespace gd
 		}
 
 		/**
-		 * Å‰‚ÌƒLƒƒƒvƒ`ƒƒ‚ğæ“¾‚µ‚Ü‚·
+		 * æœ€åˆã®ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’å–å¾—ã—ã¾ã™
 		 */
 		inline Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>& getBackupImage()
 		{

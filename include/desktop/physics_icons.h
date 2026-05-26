@@ -1,6 +1,6 @@
 /*
 
-‚±‚ê‚ÍƒfƒXƒNƒgƒbƒv‚ÌƒAƒCƒRƒ“î•ñ‚ğæ“¾‚·‚éƒvƒƒOƒ‰ƒ€‚Å‚·B
+ã“ã‚Œã¯ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã‚¢ã‚¤ã‚³ãƒ³æƒ…å ±ã‚’å–å¾—ã™ã‚‹ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§ã™ã€‚
 
 */
 
@@ -12,7 +12,7 @@
 
 namespace gd
 {
-	// ƒAƒCƒRƒ“‚Æ•¨—ƒIƒuƒWƒFƒNƒg‚ğ‚Ü‚Æ‚ß‚ÄŠÇ—‚·‚éƒNƒ‰ƒX
+	// ã‚¢ã‚¤ã‚³ãƒ³ã¨ç‰©ç†ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ã¾ã¨ã‚ã¦ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
 	class PhysicsIcons {
 	private:
 		std::unique_ptr<Icons> icons;
@@ -23,11 +23,11 @@ namespace gd
 	public:
 		PhysicsIcons(PhysicsWorld& world, gd::FakeDesktopComponent::DesktopHwnds desk) : world(world)
 		{
-			// ƒAƒCƒRƒ“‚Ìæ“¾
+			// ã‚¢ã‚¤ã‚³ãƒ³ã®å–å¾—
 			icons = std::make_unique<Icons>(desk.listview);
 			icons->update();
 
-			// ƒAƒCƒRƒ“ƒIƒuƒWƒFƒNƒg‚Ì¶¬
+			// ã‚¢ã‚¤ã‚³ãƒ³ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç”Ÿæˆ
 			for (Icon& icon : *icons) {
 				RECT area = icon->itemArea();
 				objs.emplace_back(world.createObj(
@@ -36,7 +36,7 @@ namespace gd
 				));
 			}
 
-			// ƒ^ƒXƒNƒo[‚Ì•Ç‚ğ¶¬
+			// ã‚¿ã‚¹ã‚¯ãƒãƒ¼ã®å£ã‚’ç”Ÿæˆ
 			const int dpiA = 96;
 			const int dpiB = GetDpiForWindow(desk.listview);
 			RECT listview_rc; GetWindowRect(desk.listview, &listview_rc);
@@ -59,20 +59,20 @@ namespace gd
 		void update() {
 			/*
 				Todo
-				ƒfƒXƒNƒgƒbƒv‚ÌƒAƒCƒRƒ“‚ªXV‚³‚ê‚½‚Æ‚«‚â
-				ƒ^ƒXƒNƒo[‚ÌˆÊ’u‚ª•ÏX‚³‚ê‚½‚Æ‚«‚È‚Ç‚É
-				ƒIƒuƒWƒFƒNƒg‚ÌÀ•W‚ğXV‚·‚é
+				ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã‚¢ã‚¤ã‚³ãƒ³ãŒæ›´æ–°ã•ã‚ŒãŸã¨ãã‚„
+				ã‚¿ã‚¹ã‚¯ãƒãƒ¼ã®ä½ç½®ãŒå¤‰æ›´ã•ã‚ŒãŸã¨ããªã©ã«
+				ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®åº§æ¨™ã‚’æ›´æ–°ã™ã‚‹
 			*/
 			//icons->update();
 		}
 
-		// ‘S‚Ä‚ğ‘I‘ğ
+		// å…¨ã¦ã‚’é¸æŠ
 		void allselect() { icons->allselect(); }
 
-		// ‘S‚Ä‚Ì‘I‘ğ‚ğ‰ğœ
+		// å…¨ã¦ã®é¸æŠã‚’è§£é™¤
 		void unselect() { icons->unselect(); }
 
-		// ‘S‚Ä‚ÌƒnƒCƒ‰ƒCƒg‚ğ‰ğœ
+		// å…¨ã¦ã®ãƒã‚¤ãƒ©ã‚¤ãƒˆã‚’è§£é™¤
 		void unhot() { icons->unhot(); }
 
 		struct IconObj {
@@ -81,7 +81,7 @@ namespace gd
 			IconObj(gd::Icon icon, PhysicsObj obj) : icon(icon), obj(obj) {}
 		};
 
-		// ‘S‚Ä‚ÌƒAƒCƒRƒ“‚É‘Î‚µ‚Äƒ‹[ƒv
+		// å…¨ã¦ã®ã‚¢ã‚¤ã‚³ãƒ³ã«å¯¾ã—ã¦ãƒ«ãƒ¼ãƒ—
 		void forEach(std::function<void(Icon, PhysicsObj)> callback) {
 			std::list<PhysicsObj>::iterator objIter = objs.begin();
 			for (gd::Icon icon : *icons) {
@@ -91,7 +91,7 @@ namespace gd
 			}
 		}
 
-		// ‘I‘ğ‚³‚ê‚½ƒAƒCƒRƒ“‚É‘Î‚µ‚Äƒ‹[ƒv
+		// é¸æŠã•ã‚ŒãŸã‚¢ã‚¤ã‚³ãƒ³ã«å¯¾ã—ã¦ãƒ«ãƒ¼ãƒ—
 		void forEachSelected(std::function<void(Icon, PhysicsObj)> callback) {
 			std::list<PhysicsObj>::iterator objIter = objs.begin();
 			for (gd::Icon& icon : *icons) {
@@ -101,7 +101,7 @@ namespace gd
 			}
 		}
 
-		// ‘I‘ğ‚³‚ê‚Ä‚¢‚È‚¢ƒAƒCƒRƒ“‚É‘Î‚µ‚Äƒ‹[ƒv
+		// é¸æŠã•ã‚Œã¦ã„ãªã„ã‚¢ã‚¤ã‚³ãƒ³ã«å¯¾ã—ã¦ãƒ«ãƒ¼ãƒ—
 		void forEachUnselected(std::function<void(Icon, PhysicsObj)> callback) {
 			std::list<PhysicsObj>::iterator objIter = objs.begin();
 			for (gd::Icon& icon : *icons) {
@@ -111,7 +111,7 @@ namespace gd
 			}
 		}
 
-		// w’è‚³‚ê‚½À•W‚Ì’¼‰º‚É‚ ‚éƒAƒCƒRƒ“‚Ìæ“¾
+		// æŒ‡å®šã•ã‚ŒãŸåº§æ¨™ã®ç›´ä¸‹ã«ã‚ã‚‹ã‚¢ã‚¤ã‚³ãƒ³ã®å–å¾—
 		std::optional<IconObj> hitTest(float x, float y) {
 			std::list<PhysicsObj>::iterator objIter = objs.begin();
 			for (gd::Icon icon : *icons) {
@@ -122,8 +122,8 @@ namespace gd
 			return std::nullopt;
 		}
 
-		// ‰ŠúˆÊ’u‚ÉƒXƒ€[ƒY‚ÉˆÚ“®‚·‚é
-		// ˆÚ“®‚ªŠ®—¹‚·‚é‚Ætrue‚ª‹A‚é
+		// åˆæœŸä½ç½®ã«ã‚¹ãƒ ãƒ¼ã‚ºã«ç§»å‹•ã™ã‚‹
+		// ç§»å‹•ãŒå®Œäº†ã™ã‚‹ã¨trueãŒå¸°ã‚‹
 		bool transformDefault(bool flag, float speed = 0.8f, float threshold = 0.5f) {
 			static const float radToDeg = 180.0f / acos(-1.0f);
 			float error = 0.0f;
