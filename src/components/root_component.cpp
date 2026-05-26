@@ -32,6 +32,7 @@ HWND gd::RootComponent::getHwnd() { return hWnd; }
 std::string gd::RootComponent::getTitle() const { return "window component"; }
 SIZE gd::RootComponent::getDefaultSize() const { return SIZE{ 640, 480 }; }
 DWORD gd::RootComponent::getWindowStyle() const { return WS_OVERLAPPEDWINDOW; }
+DWORD gd::RootComponent::getWindowExStyle() const { return 0; }
 UINT gd::RootComponent::getWindowClassStyle() const { return CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS; }
 HICON gd::RootComponent::getIcon() const { return LoadIconW(nullptr, L"IDI_APPLICATION"); }
 void gd::RootComponent::setGDWindow(Window* gdWindow) { this->gdWindow = gdWindow; }
@@ -39,5 +40,6 @@ void gd::RootComponent::setSize(int width, int height)
 {
 	gdWindow->OnWindowSizeChanged(width, height);
 }
+void gd::RootComponent::recreateSwapChain() { gdWindow->RecreateSwapChain(); }
 double gd::RootComponent::getFps() const { return 60.0; }
 void gd::RootComponent::closeWindow() { if (hWnd) PostMessage(hWnd, WM_CLOSE, NULL, NULL); }

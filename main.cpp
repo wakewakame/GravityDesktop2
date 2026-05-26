@@ -51,7 +51,7 @@ public:
 
         // 対象のウィンドウハンドルをキャプチャ開始
         bool ret = false;
-        ret = ret || wallpaperCapture.start(graph.getDeviceContext(), desk.wallpaper);
+        // 壁紙はこのビルドでは DwmGetDxSharedSurface で取得できないためキャプチャしない（背景は単色）
         ret = ret || listviewCapture.start(graph.getDeviceContext(), desk.listview);
         if (ret) { closeWindow(); return; }
     }
@@ -150,9 +150,9 @@ public:
     {
         ParentComponent::render(graph);
 
-        // 壁紙の描画
+        // 背景の描画
         graph.setRenderMode(BlendMode::Opaque, DepthMode::DepthNone, RasterizerMode::CullNone);
-        graph.image(wallpaperCapture.getBackupImage(), RECT{ 0, 0, width, height });
+        // 壁紙はこのビルドでは取得できないため描かない。背景は毎フレーム CornflowerBlue でクリア済み。
 
         // 壁紙にアイコンの残像が残るのを防ぐため
         // 終了時には壁紙のみを描画する
