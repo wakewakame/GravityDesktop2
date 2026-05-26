@@ -1,6 +1,6 @@
 /*
 
-‚±‚ê‚ÍƒfƒXƒNƒgƒbƒv‚ÌƒAƒCƒRƒ“î•ñ‚ğæ“¾‚·‚éƒvƒƒOƒ‰ƒ€‚Å‚·B
+ã“ã‚Œã¯ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã‚¢ã‚¤ã‚³ãƒ³æƒ…å ±ã‚’å–å¾—ã™ã‚‹ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§ã™ã€‚
 
 */
 
@@ -15,33 +15,33 @@ namespace gd
 			: hWnd(hWnd), hProc(hProc), ptr(ptr), index(index) {}
 		virtual ~Icon_() {}
 
-		const size_t index;  // 0‚©‚çn‚Ü‚éƒAƒCƒRƒ“‚Ì”Ô†
+		const size_t index;  // 0ã‹ã‚‰å§‹ã¾ã‚‹ã‚¢ã‚¤ã‚³ãƒ³ã®ç•ªå·
 
 		bool update()
 		{
 			if (!enable) return 1;
 
-			// ƒAƒCƒRƒ“•”•ª‚Ì”ÍˆÍæ“¾
+			// ã‚¢ã‚¤ã‚³ãƒ³éƒ¨åˆ†ã®ç¯„å›²å–å¾—
 			iconArea_.left = LVIR_ICON;
 			if (WriteProcessMemory(hProc, ptr, &iconArea_, sizeof(RECT), NULL) == 0) return 1;
 			SendMessage(hWnd, LVM_GETITEMRECT, index, (LPARAM)ptr);
 			if (ReadProcessMemory(hProc, ptr, &iconArea_, sizeof(RECT), NULL) == 0) return 1;
 
-			// ƒAƒCƒRƒ“•”•ª‚ÆƒeƒLƒXƒg•”•ª‚Ì—¼•û‚Ì”ÍˆÍæ“¾
+			// ã‚¢ã‚¤ã‚³ãƒ³éƒ¨åˆ†ã¨ãƒ†ã‚­ã‚¹ãƒˆéƒ¨åˆ†ã®ä¸¡æ–¹ã®ç¯„å›²å–å¾—
 			itemArea_.left = LVIR_BOUNDS;
 			if (WriteProcessMemory(hProc, ptr, &itemArea_, sizeof(RECT), NULL) == 0) return 1;
 			SendMessage(hWnd, LVM_GETITEMRECT, index, (LPARAM)ptr);
 			if (ReadProcessMemory(hProc, ptr, &itemArea_, sizeof(RECT), NULL) == 0) return 1;
 
-			// ‘I‘ğAƒtƒH[ƒJƒXî•ñæ“¾
+			// é¸æŠã€ãƒ•ã‚©ãƒ¼ã‚«ã‚¹æƒ…å ±å–å¾—
 			UINT ret = SendMessage(hWnd, LVM_GETITEMSTATE, index, LVIS_SELECTED | LVIS_FOCUSED);
 			isSelect_ = ((ret & LVIS_SELECTED) == LVIS_SELECTED);
 			isFocus_ = ((ret & LVIS_FOCUSED) == LVIS_FOCUSED);
 
-			// ƒzƒbƒgƒAƒCƒeƒ€î•ñæ“¾
+			// ãƒ›ãƒƒãƒˆã‚¢ã‚¤ãƒ†ãƒ æƒ…å ±å–å¾—
 			isHot_ = (index == SendMessage(hWnd, LVM_GETHOTITEM, 0, 0));
 
-			// ˆ—I—¹
+			// å‡¦ç†çµ‚äº†
 			return 0;
 		}
 
@@ -49,21 +49,21 @@ namespace gd
 		{
 			if (!enable) return 1;
 
-			// ƒAƒCƒeƒ€‚ÌƒXƒe[ƒ^ƒX•ÏX
-			LVITEM lvi{};  // ‰Šú‰»q‚ğŒÄ‚Ô‚Æƒ[ƒ‚Å‰Šú‰»‚³‚ê‚é
+			// ã‚¢ã‚¤ãƒ†ãƒ ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹å¤‰æ›´
+			LVITEM lvi{};  // åˆæœŸåŒ–å­ã‚’å‘¼ã¶ã¨ã‚¼ãƒ­ã§åˆæœŸåŒ–ã•ã‚Œã‚‹
 			lvi.state = select ? (LVIS_FOCUSED | LVIS_SELECTED) : 0;
 			lvi.stateMask = LVIS_FOCUSED | LVIS_SELECTED;
-			if (WriteProcessMemory(hProc, ptr, &lvi, sizeof(LVITEM), NULL) == 0) return 1; // ptr‚Éitem‘ã“ü
+			if (WriteProcessMemory(hProc, ptr, &lvi, sizeof(LVITEM), NULL) == 0) return 1; // ptrã«itemä»£å…¥
 			SendMessage(hWnd, LVM_SETITEMSTATE, index, (LPARAM)ptr);
 
-			// ƒtƒH[ƒJƒX‚ğ—LŒø‰»‚·‚éˆ×‚ÉƒEƒBƒ“ƒhƒE‚ğƒAƒNƒeƒBƒu‚É‚·‚é
+			// ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’æœ‰åŠ¹åŒ–ã™ã‚‹ç‚ºã«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ã™ã‚‹
 			SendMessage(hWnd, WM_ACTIVATE, WA_CLICKACTIVE, 0);
 
-			// ‘ã“ü
+			// ä»£å…¥
 			isSelect_ = select;
 			isFocus_ = select;
 
-			// ˆ—I—¹
+			// å‡¦ç†çµ‚äº†
 			return 0;
 		}
 
@@ -71,13 +71,13 @@ namespace gd
 		{
 			if (!enable) return 1;
 
-			// ƒzƒbƒgƒAƒCƒeƒ€İ’è
+			// ãƒ›ãƒƒãƒˆã‚¢ã‚¤ãƒ†ãƒ è¨­å®š
 			SendMessage(hWnd, LVM_SETHOTITEM, index, 0);
 
-			// ‘ã“ü
+			// ä»£å…¥
 			isHot_ = 1;
 
-			// ˆ—I—¹
+			// å‡¦ç†çµ‚äº†
 			return 0;
 		}
 
@@ -97,10 +97,10 @@ namespace gd
 		bool isHot() const { return isHot_; }
 
 	private:
-		bool enable = true;  // Œ»İ‚àg—p‰Â”\‚ÈƒAƒCƒRƒ“‚©‚Ç‚¤‚©
-		const HWND   hWnd;   // SysListView‚ÌƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
-		const HANDLE hProc;  // SysListView‚ÌƒvƒƒZƒXƒnƒ“ƒhƒ‹
-		const LPVOID ptr;    // SysListView‚É¶¬‚µ‚½ƒƒ‚ƒŠ‚Ìæ“ªƒ|ƒCƒ“ƒ^
+		bool enable = true;  // ç¾åœ¨ã‚‚ä½¿ç”¨å¯èƒ½ãªã‚¢ã‚¤ã‚³ãƒ³ã‹ã©ã†ã‹
+		const HWND   hWnd;   // SysListViewã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
+		const HANDLE hProc;  // SysListViewã®ãƒ—ãƒ­ã‚»ã‚¹ãƒãƒ³ãƒ‰ãƒ«
+		const LPVOID ptr;    // SysListViewã«ç”Ÿæˆã—ãŸãƒ¡ãƒ¢ãƒªã®å…ˆé ­ãƒã‚¤ãƒ³ã‚¿
 		RECT iconArea_{};
 		RECT itemArea_{};
 		bool isSelect_ = false;
@@ -122,20 +122,20 @@ namespace gd
 		std::vector<gd::Icon>::iterator end() { return icons.end(); }
 
 		/**
-		 * ‘S‚Ä‚ÌƒAƒCƒRƒ“‚ğæ“¾‚·‚é
-		 * @return ¬Œ÷‚·‚é‚Æ0A¸”s‚·‚é‚Æ1‚ª•Ô‚é
+		 * å…¨ã¦ã®ã‚¢ã‚¤ã‚³ãƒ³ã‚’å–å¾—ã™ã‚‹
+		 * @return æˆåŠŸã™ã‚‹ã¨0ã€å¤±æ•—ã™ã‚‹ã¨1ãŒè¿”ã‚‹
 		 */
 		bool update()
 		{
-			// ‰Šú‰»‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Î‰Šú‰»
+			// åˆæœŸåŒ–ã•ã‚Œã¦ã„ãªã‘ã‚Œã°åˆæœŸåŒ–
 			if (nullptr == ptr && pAlloc()) return 1;
 			assert(nullptr != hProc);
 			assert(nullptr != ptr);
 
-			// ƒfƒXƒNƒgƒbƒv‚ÌƒAƒCƒRƒ“”æ“¾
+			// ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã‚¢ã‚¤ã‚³ãƒ³æ•°å–å¾—
 			auto numItems = ListView_GetItemCount(hWnd);
 
-			// ƒAƒCƒRƒ“”‚É•ÏX‚ª‚ ‚ê‚Î”z—ñ’·XV
+			// ã‚¢ã‚¤ã‚³ãƒ³æ•°ã«å¤‰æ›´ãŒã‚ã‚Œã°é…åˆ—é•·æ›´æ–°
 			if (icons.size() != numItems)
 			{
 				for (Icon& icon : icons) { icon->enable = false; }
@@ -147,7 +147,7 @@ namespace gd
 				}
 			}
 
-			// ‘SƒAƒCƒRƒ“î•ñXV
+			// å…¨ã‚¢ã‚¤ã‚³ãƒ³æƒ…å ±æ›´æ–°
 			for (Icon& icon : icons)
 			{
 				if (icon->update()) return 1;
@@ -157,18 +157,18 @@ namespace gd
 		}
 
 		/**
-		 * ‘S‚Ä‚ÌƒAƒCƒRƒ“‚ğ‘I‘ğó‘Ô‚É‚·‚é
+		 * å…¨ã¦ã®ã‚¢ã‚¤ã‚³ãƒ³ã‚’é¸æŠçŠ¶æ…‹ã«ã™ã‚‹
 		 */
 		void allselect()
 		{
-			// ƒAƒCƒeƒ€‚ÌƒXƒe[ƒ^ƒX•ÏX
-			LVITEM lvi{};  // ‰Šú‰»q‚ğŒÄ‚Ô‚Æƒ[ƒ‚Å‰Šú‰»‚³‚ê‚é
+			// ã‚¢ã‚¤ãƒ†ãƒ ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹å¤‰æ›´
+			LVITEM lvi{};  // åˆæœŸåŒ–å­ã‚’å‘¼ã¶ã¨ã‚¼ãƒ­ã§åˆæœŸåŒ–ã•ã‚Œã‚‹
 			lvi.state = LVIS_FOCUSED | LVIS_SELECTED;
 			lvi.stateMask = LVIS_FOCUSED | LVIS_SELECTED;
 			if (WriteProcessMemory(hProc, ptr, &lvi, sizeof(LVITEM), NULL) == 0) return;
 			SendMessage(hWnd, LVM_SETITEMSTATE, -1, (LPARAM)ptr);
 
-			// ƒtƒH[ƒJƒX‚ğ—LŒø‰»‚·‚éˆ×‚ÉƒEƒBƒ“ƒhƒE‚ğƒAƒNƒeƒBƒu‚É‚·‚é
+			// ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’æœ‰åŠ¹åŒ–ã™ã‚‹ç‚ºã«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ã™ã‚‹
 			PostMessage(hWnd, WM_ACTIVATE, WA_CLICKACTIVE, 0);
 
 			for (Icon& icon : icons) {
@@ -178,18 +178,18 @@ namespace gd
 		}
 
 		/**
-		 * ‘S‚Ä‚ÌƒAƒCƒRƒ“‚ğ–¢‘I‘ğó‘Ô‚É‚·‚é
+		 * å…¨ã¦ã®ã‚¢ã‚¤ã‚³ãƒ³ã‚’æœªé¸æŠçŠ¶æ…‹ã«ã™ã‚‹
 		 */
 		void unselect()
 		{
-			// ƒAƒCƒeƒ€‚ÌƒXƒe[ƒ^ƒX•ÏX
-			LVITEM lvi{};  // ‰Šú‰»q‚ğŒÄ‚Ô‚Æƒ[ƒ‚Å‰Šú‰»‚³‚ê‚é
+			// ã‚¢ã‚¤ãƒ†ãƒ ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹å¤‰æ›´
+			LVITEM lvi{};  // åˆæœŸåŒ–å­ã‚’å‘¼ã¶ã¨ã‚¼ãƒ­ã§åˆæœŸåŒ–ã•ã‚Œã‚‹
 			lvi.state = 0;
 			lvi.stateMask = LVIS_FOCUSED | LVIS_SELECTED;
 			if (WriteProcessMemory(hProc, ptr, &lvi, sizeof(LVITEM), NULL) == 0) return;
 			SendMessage(hWnd, LVM_SETITEMSTATE, -1, (LPARAM)ptr);
 
-			// ƒtƒH[ƒJƒX‚ğ—LŒø‰»‚·‚éˆ×‚ÉƒEƒBƒ“ƒhƒE‚ğƒAƒNƒeƒBƒu‚É‚·‚é
+			// ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’æœ‰åŠ¹åŒ–ã™ã‚‹ç‚ºã«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ã‚¢ã‚¯ãƒ†ã‚£ãƒ–ã«ã™ã‚‹
 			PostMessage(hWnd, WM_ACTIVATE, WA_CLICKACTIVE, 0);
 
 			for (Icon& icon : icons) {
@@ -199,7 +199,7 @@ namespace gd
 		}
 
 		/**
-		 * ‘S‚Ä‚ÌƒAƒCƒRƒ“‚ğuƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ªG‚ê‚Ä‚¢‚È‚¢vó‘Ô‚É‚·‚é
+		 * å…¨ã¦ã®ã‚¢ã‚¤ã‚³ãƒ³ã‚’ã€Œãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ãŒè§¦ã‚Œã¦ã„ãªã„ã€çŠ¶æ…‹ã«ã™ã‚‹
 		 */
 		void unhot() {
 			PostMessage(hWnd, WM_MOUSEMOVE, 0, MAKELPARAM(0, 0));
@@ -210,14 +210,14 @@ namespace gd
 		}
 
 	private:
-		const HWND hWnd;          // SysListView‚ÌƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
-		HANDLE hProc;             // SysListView‚ÌƒvƒƒZƒXƒnƒ“ƒhƒ‹
-		LPVOID ptr;               // SysListView‚É¶¬‚µ‚½ƒƒ‚ƒŠ‚Ìæ“ªƒ|ƒCƒ“ƒ^
-		std::vector<Icon> icons;  // SysListView“à‚Ì‘S‚Ä‚ÌƒAƒCƒRƒ“
+		const HWND hWnd;          // SysListViewã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
+		HANDLE hProc;             // SysListViewã®ãƒ—ãƒ­ã‚»ã‚¹ãƒãƒ³ãƒ‰ãƒ«
+		LPVOID ptr;               // SysListViewã«ç”Ÿæˆã—ãŸãƒ¡ãƒ¢ãƒªã®å…ˆé ­ãƒã‚¤ãƒ³ã‚¿
+		std::vector<Icon> icons;  // SysListViewå†…ã®å…¨ã¦ã®ã‚¢ã‚¤ã‚³ãƒ³
 
 		/**
-		 * ListView‚ÌƒvƒƒZƒX‚Éƒƒ‚ƒŠŠm•Û‚·‚é
-		 * @return ¬Œ÷‚·‚é‚Æ0A¸”s‚·‚é‚Æ1‚ª•Ô‚é
+		 * ListViewã®ãƒ—ãƒ­ã‚»ã‚¹ã«ãƒ¡ãƒ¢ãƒªç¢ºä¿ã™ã‚‹
+		 * @return æˆåŠŸã™ã‚‹ã¨0ã€å¤±æ•—ã™ã‚‹ã¨1ãŒè¿”ã‚‹
 		 */
 		bool pAlloc()
 		{
@@ -225,17 +225,17 @@ namespace gd
 
 			if (nullptr == hProc)
 			{
-				// ListView‚ÌƒvƒƒZƒXID‚Ìæ“¾
+				// ListViewã®ãƒ—ãƒ­ã‚»ã‚¹IDã®å–å¾—
 				DWORD pId;
 				GetWindowThreadProcessId(hWnd, &pId);
 				if (NULL == pId) return 1;
 
-				// ListView‚ÌƒvƒƒZƒXƒnƒ“ƒhƒ‹æ“¾
+				// ListViewã®ãƒ—ãƒ­ã‚»ã‚¹ãƒãƒ³ãƒ‰ãƒ«å–å¾—
 				hProc = OpenProcess(PROCESS_VM_OPERATION | PROCESS_VM_READ | PROCESS_VM_WRITE, false, pId);
 				if (nullptr == hProc) return 1;
 			}
 
-			// ListView‚ÌƒvƒƒZƒX‚Éƒƒ‚ƒŠŠm•Û
+			// ListViewã®ãƒ—ãƒ­ã‚»ã‚¹ã«ãƒ¡ãƒ¢ãƒªç¢ºä¿
 			constexpr size_t allocSize = std::max(sizeof(RECT), sizeof(LVITEM));
 			ptr = VirtualAllocEx(hProc, NULL, allocSize, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
 			if (nullptr == ptr) return 1;
@@ -244,7 +244,7 @@ namespace gd
 		}
 
 		/**
-		 * ListView‚ÌƒvƒƒZƒX‚ÉŠm•Û‚µ‚½ƒƒ‚ƒŠ‚ğ‰ğ•ú‚·‚é
+		 * ListViewã®ãƒ—ãƒ­ã‚»ã‚¹ã«ç¢ºä¿ã—ãŸãƒ¡ãƒ¢ãƒªã‚’è§£æ”¾ã™ã‚‹
 		 */
 		void pFree()
 		{
@@ -252,7 +252,7 @@ namespace gd
 
 			icons.clear();
 
-			// ListView‚ÌƒvƒƒZƒX‚ÉŠm•Û‚µ‚½ƒƒ‚ƒŠ‚ğ‰ğ•ú‚·‚é
+			// ListViewã®ãƒ—ãƒ­ã‚»ã‚¹ã«ç¢ºä¿ã—ãŸãƒ¡ãƒ¢ãƒªã‚’è§£æ”¾ã™ã‚‹
 			VirtualFreeEx(hProc, ptr, 0, MEM_RELEASE);
 			ptr = nullptr;
 		}

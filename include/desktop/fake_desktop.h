@@ -1,6 +1,6 @@
 /*
 
-����̓f�X�N�g�b�v�ɂȂ肷�܂��E�B���h�E�𐶐�����R���|�[�l���g�ł��B
+これはデスクトップになりすますウィンドウを生成するコンポーネントです。
 
 */
 
@@ -18,21 +18,21 @@ namespace gd
 	public:
 		struct DesktopHwnds
 		{
-			HWND listview = NULL;                 // �f�X�N�g�b�v�̃A�C�R����\������E�B���h�E�n���h��
-			HWND wallpaper = NULL;                // �f�X�N�g�b�v�̕ǎ���\������E�B���h�E�n���h��
-			std::vector<HWND> taskbars;           // �e���j�^�[�̃^�X�N�o�[�̃E�B���h�E�n���h��
+			HWND listview = NULL;                 // デスクトップのアイコンを表示するウィンドウハンドル
+			HWND wallpaper = NULL;                // デスクトップの壁紙を表示するウィンドウハンドル
+			std::vector<HWND> taskbars;           // 各モニターのタスクバーのウィンドウハンドル
 		};
 
 		virtual ~FakeDesktopComponent() {
 			/*
-			����
-			�ȉ��̏����͏I�����ɐ�΂ɌĂ΂�Ăق����̂ŁAComponent::exit�֐��Ɉړ������Ă͂����Ȃ��B
+			メモ
+			以下の処理は終了時に絶対に呼ばれてほしいので、Component::exit関数に移動させてはいけない。
 			*/
 
-			// �t�b�N���O��
+			// フックを外す
 			removeHook();
 
-			// �f�X�N�g�b�v�̑c��E�B���h�E��s�����ɂ���
+			// デスクトップの祖先ウィンドウを不透明にする
 			if (desktopHwnds.isErr || desktopHwnds.isNone) { return; }
 			show(GetAncestor(desktopHwnds.value.listview, GA_ROOTOWNER));
 		}
@@ -48,7 +48,7 @@ namespace gd
 
 			HWND hWnd = getHwnd();
 
-			// �f�X�N�g�b�v�̃E�B���h�E�n���h�����擾����
+			// デスクトップのウィンドウハンドルを取得する
 			auto desktopHwnds_ = getDesktopHwnd();
 			if (desktopHwnds_.isErr || desktopHwnds_.isNone)
 			{
@@ -57,20 +57,20 @@ namespace gd
 				return;
 			}
 
-			// ���ɋN���ς݂����`�F�b�N
+			// 既に起動済みかをチェック
 			if (NULL != FindWindowEx(desktopHwnds_.value.wallpaper, NULL, NULL, NULL))
 			{
-				Windows::error(L"���ɋN�����Ă��܂�");
+				Windows::error(L"既に起動しています");
 				closeWindow();
 				return;
 			}
 
 			desktopHwnds = desktopHwnds_;
 
-			// ���g�̐e�E�B���h�E��ǎ��̃E�B���h�E�ɐݒ�
+			// 自身の親ウィンドウを壁紙のウィンドウに設定
 			SetParent(hWnd, desktopHwnds.value.wallpaper);
 
-			// ���g�̃E�B���h�E�̈ʒu�ƃT�C�Y�𒲐�����
+			// 自身のウィンドウの位置とサイズを調整する
 			const int dpiA = 96;
 			const int dpiB = GetDpiForWindow(desktopHwnds.value.wallpaper);
 			RECT rc; GetClientRect(desktopHwnds.value.wallpaper, &rc);
@@ -78,52 +78,52 @@ namespace gd
 			SetWindowPos(hWnd, HWND_BOTTOM, 0, 0, sz.cx, sz.cy, 0);
 			setSize(sz.cx, sz.cy);
 
-			// �f�X�N�g�b�v�A�C�R���𓧖��ɂ���
+			// デスクトップアイコンを透明にする
 			HWND ancestor = GetAncestor(desktopHwnds.value.listview, GA_ROOTOWNER);
 			hide(ancestor);
 
-			// �ǎ��E�B���h�E�ɃL�[�C�x���g��}�E�X�C�x���g���͂��悤�ɂ���
+			// 壁紙ウィンドウにキーイベントやマウスイベントが届くようにする
 			EnableWindow(desktopHwnds.value.wallpaper, TRUE);
 
-			// �ǎ��E�B���h�E�ւ̃}�E�X�C�x���g�ƃL�[�C�x���g�̃t�b�N������
+			// 壁紙ウィンドウへのマウスイベントとキーイベントのフックをする
 			if (insertHook(desktopHwnds.value.wallpaper, hWnd))
 			{
-				Windows::error(L"�f�X�N�g�b�v�̃t�b�N�Ɏ��s���܂����B");
+				Windows::error(L"デスクトップのフックに失敗しました。");
 				closeWindow();
 				return;
 			}
 		}
 
-		// �f�X�N�g�b�v�̃E�B���h�E�n���h�����擾����
+		// デスクトップのウィンドウハンドルを取得する
 		static Result<DesktopHwnds> getDesktopHwnd()
 		{
 			DesktopHwnds result;
 
 			/*
-			����
-			Windows�̃f�X�N�g�b�v�́u�ǎ��v�Ɓu�A�C�R���v�����ꂼ��ʂ̃E�B���h�E
-			�ɕ\�������Ƃ�(���A�Ƃ���)�ƁA1�̃E�B���h�E�ɂ܂Ƃ߂ĕ\�������
-			�Ƃ�(���B�Ƃ���)��2�p�^�[������B����̏d�̓f�X�N�g�b�v�ł́A�A�C�R��
-			�̓A�C�R���ŃL���v�`�����A�ǎ��͕ǎ��ŃL���v�`���������̂ŁA���A�̕K
-			�v������B�ȉ��͏��B�����A�ɕύX���邽�߂̏����ł���B
+			メモ
+			Windowsのデスクトップは「壁紙」と「アイコン」がそれぞれ別のウィンドウ
+			に表示されるとき(状態Aとする)と、1つのウィンドウにまとめて表示される
+			とき(状態Bとする)の2パターンある。今回の重力デスクトップでは、アイコン
+			はアイコンでキャプチャし、壁紙は壁紙でキャプチャしたいので、状態Aの必
+			要がある。以下は状態Bを状態Aに変更するための処理である。
 
-			�Q�l��: https://www.codeproject.com/articles/856020/draw-behind-desktop-icons-in-windows-plus
+			参考元: https://www.codeproject.com/articles/856020/draw-behind-desktop-icons-in-windows-plus
 			*/
 
 			HWND Progman = FindWindow(L"Progman", NULL);
-			if (NULL == Progman) return Result<DesktopHwnds>::Err(L"Progman�̃E�B���h�E�n���h���擾�Ɏ��s���܂����B");
+			if (NULL == Progman) return Result<DesktopHwnds>::Err(L"Progmanのウィンドウハンドル取得に失敗しました。");
 			HWND SHELLDLL_DefView = FindWindowEx(Progman, NULL, L"SHELLDLL_DefView", L"");
-			// �f�X�N�g�b�v�̕ǎ��ƃA�C�R����1�̃E�B���h�E�ɂ܂Ƃ܂��Ă���ꍇ
+			// デスクトップの壁紙とアイコンが1つのウィンドウにまとまっている場合
 			if (NULL != SHELLDLL_DefView)
 			{
-				// �ǎ��ƃA�C�R�������ꂼ��ʂ̃E�B���h�E�ɕ���������
+				// 壁紙とアイコンをそれぞれ別のウィンドウに分離させる
 				if (0 == SendMessageTimeout(Progman, 0x052C, 0, 0, 0x0, 10000, NULL))
 				{
-					return Result<DesktopHwnds>::Err(L"�ǎ��ƃA�C�R���̕����Ɏ��s���܂����B");
+					return Result<DesktopHwnds>::Err(L"壁紙とアイコンの分離に失敗しました。");
 				}
 			}
 
-			// WorkerW��SysListView32�n���h���擾
+			// WorkerWのSysListView32ハンドル取得
 			HWND WorkerW = NULL;
 			SHELLDLL_DefView = NULL;
 			while (true)
@@ -142,17 +142,17 @@ namespace gd
 			}
 			if (NULL == SHELLDLL_DefView)
 			{
-				return Result<DesktopHwnds>::Err(L"�f�X�N�g�b�v�̃E�B���h�E�n���h���̎擾�Ɏ��s���܂����B");
+				return Result<DesktopHwnds>::Err(L"デスクトップのウィンドウハンドルの取得に失敗しました。");
 			}
 
-			// �f�X�N�g�b�v�̃A�C�R����\������ListView�̃n���h���擾
+			// デスクトップのアイコンを表示するListViewのハンドル取得
 			result.listview = FindWindowEx(SHELLDLL_DefView, NULL, L"SysListView32", NULL);
 			if (NULL == result.listview)
 			{
-				return Result<DesktopHwnds>::Err(L"�f�X�N�g�b�v��ListView�̃n���h���̎擾�Ɏ��s���܂����B");
+				return Result<DesktopHwnds>::Err(L"デスクトップのListViewのハンドルの取得に失敗しました。");
 			}
 
-			// �f�X�N�g�b�v�̕ǎ���\������E�B���h�E�n���h���̎擾
+			// デスクトップの壁紙を表示するウィンドウハンドルの取得
 			result.wallpaper = NULL;
 			while (true)
 			{
@@ -164,20 +164,20 @@ namespace gd
 			}
 			if (NULL == result.wallpaper)
 			{
-				return Result<DesktopHwnds>::Err(L"�ǎ��̃E�B���h�E�n���h���̎擾�Ɏ��s���܂����B");
+				return Result<DesktopHwnds>::Err(L"壁紙のウィンドウハンドルの取得に失敗しました。");
 			}
 
-			// �S�Ẵ^�X�N�o�[�̃E�B���h�E�n���h�����擾
+			// 全てのタスクバーのウィンドウハンドルを取得
 			result.taskbars;
 			HWND buf = NULL;
-			// ���C�����j�^�[�̃^�X�N�o�[���擾
+			// メインモニターのタスクバーを取得
 			while (true)
 			{
 				buf = FindWindowEx(NULL, buf, L"Shell_TrayWnd", NULL);
 				if (NULL == buf) break;
 				result.taskbars.push_back(buf);
 			}
-			// �T�u���j�^�[�̃^�X�N�o�[���擾
+			// サブモニターのタスクバーを取得
 			while (true)
 			{
 				buf = FindWindowEx(NULL, buf, L"Shell_SecondaryTrayWnd", NULL);
@@ -193,9 +193,9 @@ namespace gd
 		bool firstUpdate = true;
 
 		/**
-		 * �E�B���h�E�𓧖��ɂ���
-		 * @param �����ɂ���E�B���h�E�̃n���h��
-		 * @return ���������true�A���s�����false���Ԃ�
+		 * ウィンドウを透明にする
+		 * @param 透明にするウィンドウのハンドル
+		 * @return 成功するとtrue、失敗するとfalseが返る
 		 */
 		bool hide(HWND hwnd) {
 			LONG_PTR style = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
@@ -208,9 +208,9 @@ namespace gd
 		}
 
 		/**
-		 * �E�B���h�E��s�����ɂ���
-		 * @param �s�����ɂ���E�B���h�E�̃n���h��
-		 * @return ���������true�A���s�����false���Ԃ�
+		 * ウィンドウを不透明にする
+		 * @param 不透明にするウィンドウのハンドル
+		 * @return 成功するとtrue、失敗するとfalseが返る
 		 */
 		bool show(HWND hwnd) {
 			LONG_PTR style = GetWindowLongPtr(hwnd, GWL_EXSTYLE);

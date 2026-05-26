@@ -1,6 +1,6 @@
 /*
 
-‚±‚ê‚ÍDirectX‚É‚æ‚é•`‰æ‚ğ’ŠÛ‰»‚·‚éƒvƒƒOƒ‰ƒ€‚Å‚·B
+ã“ã‚Œã¯DirectXã«ã‚ˆã‚‹æç”»ã‚’æŠ½è±¡åŒ–ã™ã‚‹ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§ã™ã€‚
 
 */
 
@@ -12,24 +12,24 @@ namespace gd
 {
 	enum class BlendMode : uint8_t
 	{
-		Opaque,       // •s“§–¾ (ƒ¿’l‚ğ–³‹‚·‚é)
-		AlphaBlend1,  // ƒAƒ‹ƒtƒ@ƒuƒŒƒ“ƒh1
-		AlphaBlend2,  // ƒAƒ‹ƒtƒ@ƒuƒŒƒ“ƒh2
-		Additive,     // ‰ÁZ‡¬
+		Opaque,       // ä¸é€æ˜ (Î±å€¤ã‚’ç„¡è¦–ã™ã‚‹)
+		AlphaBlend1,  // ã‚¢ãƒ«ãƒ•ã‚¡ãƒ–ãƒ¬ãƒ³ãƒ‰1
+		AlphaBlend2,  // ã‚¢ãƒ«ãƒ•ã‚¡ãƒ–ãƒ¬ãƒ³ãƒ‰2
+		Additive,     // åŠ ç®—åˆæˆ
 	};
 
 	enum class DepthMode : uint8_t
 	{
-		DepthNone,     // Zƒoƒbƒtƒ@‚ğg—p‚µ‚È‚¢ (•`‰æ‡˜‚ğƒ\[ƒg‚µ‚È‚¢)
-		DepthDefault,  // Zƒoƒbƒtƒ@‚ğg—p‚·‚é (•`‰æ‡˜‚ğƒJƒƒ‰‚Ì‹ß‚³‚Åƒ\[ƒg‚·‚é)
+		DepthNone,     // Zãƒãƒƒãƒ•ã‚¡ã‚’ä½¿ç”¨ã—ãªã„ (æç”»é †åºã‚’ã‚½ãƒ¼ãƒˆã—ãªã„)
+		DepthDefault,  // Zãƒãƒƒãƒ•ã‚¡ã‚’ä½¿ç”¨ã™ã‚‹ (æç”»é †åºã‚’ã‚«ãƒ¡ãƒ©ã®è¿‘ã•ã§ã‚½ãƒ¼ãƒˆã™ã‚‹)
 	};
 
 	enum class RasterizerMode : uint8_t
 	{
-		CullNone,              // ƒ|ƒŠƒSƒ“‚ğ—¼–Ê•`‰æ‚·‚é
-		CullClockwise,         // ƒ|ƒŠƒSƒ“‚ğ•Ğ–Ê•`‰æ‚·‚é
-		CullCounterClockwise,  // ƒ|ƒŠƒSƒ“‚ğ•Ğ–Ê•`‰æ‚·‚é (CullClockwise‚Ì‹t‚Ì–Ê)
-		Wireframe              // ƒ|ƒŠƒSƒ“‚ğƒƒCƒ„[ƒtƒŒ[ƒ€‚Å•`‰æ‚·‚é
+		CullNone,              // ãƒãƒªã‚´ãƒ³ã‚’ä¸¡é¢æç”»ã™ã‚‹
+		CullClockwise,         // ãƒãƒªã‚´ãƒ³ã‚’ç‰‡é¢æç”»ã™ã‚‹
+		CullCounterClockwise,  // ãƒãƒªã‚´ãƒ³ã‚’ç‰‡é¢æç”»ã™ã‚‹ (CullClockwiseã®é€†ã®é¢)
+		Wireframe              // ãƒãƒªã‚´ãƒ³ã‚’ãƒ¯ã‚¤ãƒ¤ãƒ¼ãƒ•ãƒ¬ãƒ¼ãƒ ã§æç”»ã™ã‚‹
 	};
 
 	class Graph
@@ -48,61 +48,61 @@ namespace gd
 		inline Microsoft::WRL::ComPtr<ID3D11DeviceContext>& getDeviceContext() { return m_d3dContext; }
 
 		/**
-		 * vertextŠÖ”‚Å“h‚è‚Â‚Ô‚·F‚Ìw’è‚ğ‚µ‚Ü‚·B
-		 * @param rgb F ( 0x000000 - 0xFFFFFF )
-		 * @param a “§–¾“x ( 0 - 255 )
+		 * vertexté–¢æ•°ã§å¡—ã‚Šã¤ã¶ã™è‰²ã®æŒ‡å®šã‚’ã—ã¾ã™ã€‚
+		 * @param rgb è‰² ( 0x000000 - 0xFFFFFF )
+		 * @param a é€æ˜åº¦ ( 0 - 255 )
 		 */
 		void fill(uint32_t rgb, uint8_t a = 255);
 
 		/**
-		 * vertextŠÖ”‚Å•`‰æ‚·‚éF‚Ìw’è‚ğ‚µ‚Ü‚·B
-		 * @param r, g, b F ( 0.0f - 1.0f )
-		 * @param a “§–¾“x ( 0.0f - 1.0f )
+		 * vertexté–¢æ•°ã§æç”»ã™ã‚‹è‰²ã®æŒ‡å®šã‚’ã—ã¾ã™ã€‚
+		 * @param r, g, b è‰² ( 0.0f - 1.0f )
+		 * @param a é€æ˜åº¦ ( 0.0f - 1.0f )
 		 */
 		void fill(float r, float g, float b, float a = 1.f);
 
 		/**
-		 * vertextŠÖ”‚Å‚Ìü‚ÌF‚Ìw’è‚ğ‚µ‚Ü‚·B
-		 * @param rgb F ( 0x000000 - 0xFFFFFF )
-		 * @param a “§–¾“x ( 0 - 255 )
+		 * vertexté–¢æ•°ã§ã®ç·šã®è‰²ã®æŒ‡å®šã‚’ã—ã¾ã™ã€‚
+		 * @param rgb è‰² ( 0x000000 - 0xFFFFFF )
+		 * @param a é€æ˜åº¦ ( 0 - 255 )
 		 */
 		void stroke(uint32_t rgb, uint8_t a = 255);
 
 		/**
-		 * vertextŠÖ”‚Å‚Ìü‚ÌF‚Ìw’è‚ğ‚µ‚Ü‚·B
-		 * @param r, g, b F ( 0.0f - 1.0f )
-		 * @param a “§–¾“x ( 0.0f - 1.0f )
+		 * vertexté–¢æ•°ã§ã®ç·šã®è‰²ã®æŒ‡å®šã‚’ã—ã¾ã™ã€‚
+		 * @param r, g, b è‰² ( 0.0f - 1.0f )
+		 * @param a é€æ˜åº¦ ( 0.0f - 1.0f )
 		 */
 		void stroke(float r, float g, float b, float a = 1.f);
 
 		/**
-		 * }Œ`‚Ìì¬‚ğŠJn‚·‚é
-		 * ‚±‚ÌŠÖ”‚ğŒÄ‚Ño‚µ‚½Œã‚ÍvertextŠÖ”‚Å’¸“_‚ğ’Ç‰Á‚·‚é
-		 * ’¸“_‚ğ’Ç‰Á‚µI‚¦‚½‚çendShapeŠÖ”‚Å•`‰æ‚ğs‚¤
-		 * @param enableFill fillŠÖ”‚Åw’è‚µ‚½F‚É“h‚è‚Â‚Ô‚·
-		 * @param strokeWeight strokeŠÖ”‚Åw’è‚µ‚½F‚Ìü‚Ì‘¾‚³‚ğw’è‚·‚é
-		 * @return ŠJn‚É¬Œ÷‚·‚é‚Æ1‚ª•Ô‚èA¸”s‚·‚é‚Æ0‚ª•Ô‚é
+		 * å›³å½¢ã®ä½œæˆã‚’é–‹å§‹ã™ã‚‹
+		 * ã“ã®é–¢æ•°ã‚’å‘¼ã³å‡ºã—ãŸå¾Œã¯vertexté–¢æ•°ã§é ‚ç‚¹ã‚’è¿½åŠ ã™ã‚‹
+		 * é ‚ç‚¹ã‚’è¿½åŠ ã—çµ‚ãˆãŸã‚‰endShapeé–¢æ•°ã§æç”»ã‚’è¡Œã†
+		 * @param enableFill fillé–¢æ•°ã§æŒ‡å®šã—ãŸè‰²ã«å¡—ã‚Šã¤ã¶ã™
+		 * @param strokeWeight strokeé–¢æ•°ã§æŒ‡å®šã—ãŸè‰²ã®ç·šã®å¤ªã•ã‚’æŒ‡å®šã™ã‚‹
+		 * @return é–‹å§‹ã«æˆåŠŸã™ã‚‹ã¨1ãŒè¿”ã‚Šã€å¤±æ•—ã™ã‚‹ã¨0ãŒè¿”ã‚‹
 		 */
 		int beginShape(bool enableFill = true, float strokeWeight = 1.0f);
 
 		/**
-		 * }Œ`‚É’¸“_‚ğ’Ç‰Á‚·‚é
-		 * @param x, y ’Ç‰Á‚·‚é’¸“_‚Ì‰æ–Êã‚ÌÀ•W
+		 * å›³å½¢ã«é ‚ç‚¹ã‚’è¿½åŠ ã™ã‚‹
+		 * @param x, y è¿½åŠ ã™ã‚‹é ‚ç‚¹ã®ç”»é¢ä¸Šã®åº§æ¨™
 		 */
 		void vertex(float x, float y);
 
 		/**
-		 * }Œ`‚Ìì¬‚ğI—¹‚µA‰æ–Êã‚É}Œ`‚ğ•`‰æ‚·‚é
-		 * @param loopStroke }Œ`‚Ì˜gü‚ğn’[‚ÆI’[‚Å•Â‚¶‚é
-		 * @return •`‰æ‚É¬Œ÷‚·‚é‚Æ1‚ª•Ô‚èA¸”s‚·‚é‚Æ0‚ª•Ô‚é
+		 * å›³å½¢ã®ä½œæˆã‚’çµ‚äº†ã—ã€ç”»é¢ä¸Šã«å›³å½¢ã‚’æç”»ã™ã‚‹
+		 * @param loopStroke å›³å½¢ã®æ ç·šã‚’å§‹ç«¯ã¨çµ‚ç«¯ã§é–‰ã˜ã‚‹
+		 * @return æç”»ã«æˆåŠŸã™ã‚‹ã¨1ãŒè¿”ã‚Šã€å¤±æ•—ã™ã‚‹ã¨0ãŒè¿”ã‚‹
 		 */
 		int endShape(bool loopStroke = false);
 		
 		/**
-		 * •`‰æƒ‚[ƒh‚ğ•ÏX‚µ‚Ü‚·
-		 * @param blend ‡¬ƒ‚[ƒh‚Ìw’è
-		 * @param depth •`‰æ‡˜‚Ìƒ\[ƒg•û–@‚Ìw’è
-		 * @param rasterizer –Ê‚Ì•`‰æ•û–@‚Ìw’è
+		 * æç”»ãƒ¢ãƒ¼ãƒ‰ã‚’å¤‰æ›´ã—ã¾ã™
+		 * @param blend åˆæˆãƒ¢ãƒ¼ãƒ‰ã®æŒ‡å®š
+		 * @param depth æç”»é †åºã®ã‚½ãƒ¼ãƒˆæ–¹æ³•ã®æŒ‡å®š
+		 * @param rasterizer é¢ã®æç”»æ–¹æ³•ã®æŒ‡å®š
 		 */
 		void setRenderMode(
 			BlendMode blend = BlendMode::AlphaBlend1,

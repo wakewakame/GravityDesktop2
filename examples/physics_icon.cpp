@@ -36,20 +36,20 @@ public:
     {
         ParentComponent::init(graph);
 
-        // ƒfƒXƒNƒgƒbƒv‚ÌƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹æ“¾
+        // ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«å–å¾—
         desk = FakeDesktopComponent::getDesktopHwnd().value;
 
-        // ƒAƒCƒRƒ“‚Ìæ“¾
+        // ã‚¢ã‚¤ã‚³ãƒ³ã®å–å¾—
         iconObjs = std::make_unique<PhysicsIcons>(world, desk);
 
-        // ‘ÎÛ‚ÌƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹‚ğƒLƒƒƒvƒ`ƒƒŠJn
+        // å¯¾è±¡ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«ã‚’ã‚­ãƒ£ãƒ—ãƒãƒ£é–‹å§‹
         wallpaperCapture.start(graph.getDeviceContext(), desk.wallpaper);
         listviewCapture.start(graph.getDeviceContext(), desk.listview);
     }
     void update(float elapsedTime, const gd::Mouse& mouse, const gd::Keyboard& keyboard) {
         ParentComponent::update(elapsedTime, mouse, keyboard);
 
-        // ŠeƒL[‚Ìó‘Ôæ“¾
+        // å„ã‚­ãƒ¼ã®çŠ¶æ…‹å–å¾—
         bool ShiftKey = keyboard.keys.count(16);
         bool EscKey   = keyboard.keys.count(VK_ESCAPE);
         bool QKey     = keyboard.keys.count(81);
@@ -63,24 +63,24 @@ public:
         bool Key4     = keyboard.keys.count(52);
         bool Key4_    = keyboard.keys_.count(52);
 
-        // Œ»İ‚ÌƒtƒŒ[ƒ€ƒŒ[ƒg‚ğPhysicsWorld‚É“`‚¦‚é
+        // ç¾åœ¨ã®ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆã‚’PhysicsWorldã«ä¼ãˆã‚‹
         world.setFps(getFps());
 
-        // ƒAƒCƒRƒ“î•ñ‚ÌXV
+        // ã‚¢ã‚¤ã‚³ãƒ³æƒ…å ±ã®æ›´æ–°
         iconObjs->update();
 
-        // ƒJ[ƒ\ƒ‹’¼‰º‚ÌƒAƒCƒRƒ“æ“¾
+        // ã‚«ãƒ¼ã‚½ãƒ«ç›´ä¸‹ã®ã‚¢ã‚¤ã‚³ãƒ³å–å¾—
 		auto iconObj = iconObjs->hitTest(mouse.point.x, mouse.point.y);
 
-        // I—¹‚ÌƒAƒjƒ[ƒVƒ‡ƒ“
+        // çµ‚äº†æ™‚ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³
         if ((EscKey || QKey) && (exit_step == 0)) { exit_step = 1; }
         if ((exit_step == 1) && iconObjs->transformDefault(true)) { exit_step = 2; }
         if (exit_step == 3) closeWindow();
 
-        // Ctrl-A‚Å‘S‘I‘ğ
+        // Ctrl-Aã§å…¨é¸æŠ
         if (Ctrl && AKey) iconObjs->allselect();
 
-        // 1ƒL[‚Åd—Í‚Ì‘€ì
+        // 1ã‚­ãƒ¼ã§é‡åŠ›ã®æ“ä½œ
         if (Key1) {
             if (!Key1_) { gravity_origin = mouse.point; }
             b2Vec2 gravity = 4.0f * b2Vec2{
@@ -91,29 +91,29 @@ public:
         }
         else if (Key1_) world.setEarthGravity();
 
-        // 2ƒL[‚Å–³d—Í‰»
+        // 2ã‚­ãƒ¼ã§ç„¡é‡åŠ›åŒ–
         if (Key2) world.setGravity(0.0f, 0.0f);
         else if (Key2_) world.setEarthGravity();
 
-		// 3ƒL[‚Å‘S‚Ä‚ÌƒIƒuƒWƒFƒNƒg‚ğW‚ß‚é
+		// 3ã‚­ãƒ¼ã§å…¨ã¦ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’é›†ã‚ã‚‹
         if (Key3) iconObjs->forEach([&](Icon, PhysicsObj obj) {
             obj->spring(mouse.point.x, mouse.point.y, 60.0f);
         });
 
-        // 4ƒL[‚Å‰ŠúˆÊ’u‚ÉˆÚ“®
+        // 4ã‚­ãƒ¼ã§åˆæœŸä½ç½®ã«ç§»å‹•
         if (Key4) iconObjs->transformDefault(true);
         else if (Key4_) iconObjs->transformDefault(false);
 
-		// ‘I‘ğ’†‚ÌƒIƒuƒWƒFƒNƒg‚ğ‰EƒNƒŠƒbƒN‚ÅW‚ß‚é
+		// é¸æŠä¸­ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å³ã‚¯ãƒªãƒƒã‚¯ã§é›†ã‚ã‚‹
         if (mouse.rPressed) iconObjs->forEachSelected([&](Icon, PhysicsObj obj) {
             obj->spring(mouse.point.x, mouse.point.y, 60.0f);
         });
 
-        // ƒJ[ƒ\ƒ‹’¼‰º‚ÉƒAƒCƒRƒ“‚ª‚ ‚ê‚ÎƒnƒCƒ‰ƒCƒg
+        // ã‚«ãƒ¼ã‚½ãƒ«ç›´ä¸‹ã«ã‚¢ã‚¤ã‚³ãƒ³ãŒã‚ã‚Œã°ãƒã‚¤ãƒ©ã‚¤ãƒˆ
         if (iconObj) iconObj->icon->hot();
         else iconObjs->unhot();
 
-        // ƒNƒŠƒbƒN‚ÉƒJ[ƒ\ƒ‹’¼‰º‚ÉƒAƒCƒRƒ“‚ª‚ ‚ê‚Î‘I‘ğ
+        // ã‚¯ãƒªãƒƒã‚¯æ™‚ã«ã‚«ãƒ¼ã‚½ãƒ«ç›´ä¸‹ã«ã‚¢ã‚¤ã‚³ãƒ³ãŒã‚ã‚Œã°é¸æŠ
         if (mouse.lClick()) {
             if (iconObj) {
                 if (!ShiftKey) iconObjs->forEachSelected([iconObj](Icon icon, PhysicsObj) {
@@ -124,33 +124,33 @@ public:
 			else if (!ShiftKey) iconObjs->unselect();
         }
 
-        // ¶ƒNƒŠƒbƒN‚Åƒhƒ‰ƒbƒO‚ÌŠJn
+        // å·¦ã‚¯ãƒªãƒƒã‚¯ã§ãƒ‰ãƒ©ãƒƒã‚°ã®é–‹å§‹
         if (mouse.lClick() && !ShiftKey && iconObj) {
             drag_picker = world.createPicker(iconObj->obj, mouse.point.x, mouse.point.y);
         }
 		if (drag_picker) drag_picker->setPosition(mouse.point.x, mouse.point.y);
 		if (mouse.lRelease()) drag_picker.reset();
 
-        // ƒ_ƒuƒ‹ƒNƒŠƒbƒN‚Åƒtƒ@ƒCƒ‹‚ÌÀs
+        // ãƒ€ãƒ–ãƒ«ã‚¯ãƒªãƒƒã‚¯ã§ãƒ•ã‚¡ã‚¤ãƒ«ã®å®Ÿè¡Œ
         if (mouse.lDouble && iconObj) iconObj->icon->doubleClick();
         
-		// •¨—‰‰Z
+		// ç‰©ç†æ¼”ç®—
 		world.update();
     }
     void render(gd::Graph& graph) override
     {
         ParentComponent::render(graph);
 
-        // •Ç†‚Ì•`‰æ
+        // å£ç´™ã®æç”»
         graph.setRenderMode(BlendMode::Opaque, DepthMode::DepthNone, RasterizerMode::CullNone);
         graph.image(wallpaperCapture.getBackupImage(), RECT{ 0, 0, width, height });
 
-        // •Ç†‚ÉƒAƒCƒRƒ“‚Ìc‘œ‚ªc‚é‚Ì‚ğ–h‚®‚½‚ß
-        // I—¹‚É‚Í•Ç†‚Ì‚İ‚ğ•`‰æ‚·‚é
+        // å£ç´™ã«ã‚¢ã‚¤ã‚³ãƒ³ã®æ®‹åƒãŒæ®‹ã‚‹ã®ã‚’é˜²ããŸã‚
+        // çµ‚äº†æ™‚ã«ã¯å£ç´™ã®ã¿ã‚’æç”»ã™ã‚‹
         if (exit_step == 2) { exit_step = 3; }
         if (exit_step == 3) { return; }
 
-        // ‘SƒAƒCƒRƒ“‚Ì•`‰æ
+        // å…¨ã‚¢ã‚¤ã‚³ãƒ³ã®æç”»
         graph.setRenderMode(BlendMode::AlphaBlend2, DepthMode::DepthNone, RasterizerMode::CullNone);
         iconObjs->forEach([&](Icon icon, PhysicsObj obj) {
             b2Vec2 position_ = obj->getPosition();
@@ -165,7 +165,7 @@ public:
 
 int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPWSTR lpCmdLine, _In_ int nCmdShow)
 {
-    // Œ»İ‚ÌƒXƒŒƒbƒh‚ÅCOMƒ‰ƒCƒuƒ‰ƒŠ‚ğg—p‚·‚é‚±‚Æ‚ğéŒ¾‚·‚é
+    // ç¾åœ¨ã®ã‚¹ãƒ¬ãƒƒãƒ‰ã§COMãƒ©ã‚¤ãƒ–ãƒ©ãƒªã‚’ä½¿ç”¨ã™ã‚‹ã“ã¨ã‚’å®£è¨€ã™ã‚‹
     Microsoft::WRL::Wrappers::RoInitializeWrapper initWrapper{RO_INIT_SINGLETHREADED};
     if (!SUCCEEDED(initWrapper)) return 3;
 

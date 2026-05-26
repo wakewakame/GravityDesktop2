@@ -41,7 +41,7 @@ void gd::Window::Initialize(HWND window, int width, int height)
 // Executes the basic game loop.
 void gd::Window::Tick()
 {
-    // Update���Ăяo���t���[�����[�g�̍X�V
+    // Updateを呼び出すフレームレートの更新
     if (root_component)
     {
         m_timer.SetTargetElapsedSeconds(1.0 / root_component->getFps());
@@ -62,7 +62,7 @@ void gd::Window::Update(DX::StepTimer const& timer)
 
     // TODO: Add your game logic here.
 
-    // rootComponent::update���Ăяo��
+    // rootComponent::updateを呼び出す
     if (root_component)
     {
         mouseProc.nextFrame();
@@ -87,7 +87,7 @@ void gd::Window::Render()
 
     // TODO: Add your rendering code here.
 
-    // rootComponent::render���Ăяo��
+    // rootComponent::renderを呼び出す
     if (root_component)
     {
         root_component->render(graph);
@@ -283,20 +283,20 @@ void gd::Window::OnWindowSizeChanged(int width, int height)
 void gd::Window::CreateDevice()
 {
     /*
-    ����1
-    _DEBUG��Debug�r���h���ɒ�#define�����
-    NDEBUF��Release�r���h����#define�����
-    _DEBUG��VC�̓Ǝ��g���ŁANDEBUF��C����W��
+    メモ1
+    _DEBUGはDebugビルド時に定#defineされる
+    NDEBUFはReleaseビルド時に#defineされる
+    _DEBUGはVCの独自拡張で、NDEBUFはC言語標準
     */
 
     /*
-    ����2
-    ComPtr<T>::operator&() �� ComPtr<T>::ReleaseAndGetAddressOf() �Ƃ���������������������B
-    ��̓I�ɂ́A���g�������Ă����|�C���^�̎Q�ƃJ�E���^���f�N�������g���A�V���Ɂu�Q�ƃJ�E���g��1��nullptr�v��ێ�����悤�ɂȂ�B
-    ���̂��߁A����nullptr���D���Ȓl�ɏ��������邱�ƂŁA�V���ȃ|�C���^��ComPtr�ŊǗ����邱�Ƃ��ł���悤�ɂȂ�B
+    メモ2
+    ComPtr<T>::operator&() は ComPtr<T>::ReleaseAndGetAddressOf() とだいたい同じ挙動をする。
+    具体的には、自身が持っていたポインタの参照カウンタをデクリメントし、新たに「参照カウントが1のnullptr」を保持するようになる。
+    そのため、このnullptrを好きな値に書き換えることで、新たなポインタをComPtrで管理することができるようになる。
     */
 
-    // ID3D11Device��ID3D11DeviceContext�̍쐬
+    // ID3D11DeviceとID3D11DeviceContextの作成
     ComPtr<ID3D11Device> device;
     ComPtr<ID3D11DeviceContext> context;
     static const D3D_FEATURE_LEVEL featureLevels[] = {
@@ -305,20 +305,20 @@ void gd::Window::CreateDevice()
     };
     D3D_FEATURE_LEVEL featureLevel = D3D_FEATURE_LEVEL_11_0;
     DX::ThrowIfFailed(D3D11CreateDevice(
-        nullptr,                         // nullptr�Ńf�t�H���g��IDXGIAdapter���g�p����
-        D3D_DRIVER_TYPE_HARDWARE,        // �n�[�h�E�F�A�h���C�o�[���g�p����
-        nullptr,                         // �\�t�g�E�F�A���X�^���C�U�[����������DLL�ւ̃n���h��
+        nullptr,                         // nullptrでデフォルトのIDXGIAdapterを使用する
+        D3D_DRIVER_TYPE_HARDWARE,        // ハードウェアドライバーを使用する
+        nullptr,                         // ソフトウェアラスタライザーを実装するDLLへのハンドル
 #ifdef _DEBUG
-        D3D11_CREATE_DEVICE_DEBUG,       // �f�o�b�O���[�h�̎��̓f�o�b�O���C���[��L���ɂ���
+        D3D11_CREATE_DEVICE_DEBUG,       // デバッグモードの時はデバッグレイヤーを有効にする
 #else
         0,
 #endif
-        featureLevels,                   // �쐬�����݂�@�\���x���̏��������肷��D3D_FEATURE_LEVEL�̔z��ւ̃|�C���^�[
-        _countof(featureLevels),         // featureLevels�̗v�f��
-        D3D11_SDK_VERSION,               // SDK�o�[�W����
-        &device,                         // �쐬���ꂽ�f�o�C�X��\��ID3D11Device�I�u�W�F�N�g�ւ̃|�C���^
-        &featureLevel,                   // featureLevels�̒��ō쐬�Ɏg�p���ꂽ�l��featureLevel�ɑ�������
-        &context                         // �f�o�C�X�R���e�L�X�g��\��ID3D11DeviceContext�I�u�W�F�N�g�ւ̃|�C���^
+        featureLevels,                   // 作成を試みる機能レベルの順序を決定するD3D_FEATURE_LEVELの配列へのポインター
+        _countof(featureLevels),         // featureLevelsの要素数
+        D3D11_SDK_VERSION,               // SDKバージョン
+        &device,                         // 作成されたデバイスを表すID3D11Deviceオブジェクトへのポインタ
+        &featureLevel,                   // featureLevelsの中で作成に使用された値がfeatureLevelに代入される
+        &context                         // デバイスコンテキストを表すID3D11DeviceContextオブジェクトへのポインタ
     ));
 
 #ifndef NDEBUG
@@ -346,16 +346,16 @@ void gd::Window::CreateDevice()
 #endif
 
     /*
-    ComPtr::As�̓|�C���^�̃R�s�[��dynamic_cast�݂����ȏ��������Ă���
-    �������A�ȉ��̏����̓|�C���^�̃R�s�[�����R�s�[��������^�Ȃ̂�
-    ������Z�q���g���ă|�C���^���R�s�[�����ق��������̂ł͂Ȃ����Ǝv��
-    ComPtr�̑�����Z�q���g�p���Ă��Ȃ����R�͂悭�킩��Ȃ�����
-    �����̃T���v���v���O�������������Ă����̂ŁA�}�l�����Ă���
+    ComPtr::Asはポインタのコピーにdynamic_castみたいな処理をしている
+    しかし、以下の処理はポインタのコピー元もコピー先も同じ型なので
+    代入演算子を使ってポインタをコピーしたほうがいいのではないかと思う
+    ComPtrの代入演算子を使用していない理由はよくわからないけど
+    公式のサンプルプログラムがこうしていたので、マネをしておく
     */
     DX::ThrowIfFailed(device.As(&m_d3dDevice));
     DX::ThrowIfFailed(context.As(&m_d3dContext));
 
-    // Graph�̃C���X�^���X��ID3D11DeviceContext��n��
+    // GraphのインスタンスにID3D11DeviceContextを渡す
     graph.CreateDevice(m_d3dContext);
 }
 
@@ -474,7 +474,7 @@ void gd::Window::Exit()
 {
     Clear();
 
-    // rootComponent::exit���Ăяo��
+    // rootComponent::exitを呼び出す
     if (root_component)
     {
         root_component->exit(graph);

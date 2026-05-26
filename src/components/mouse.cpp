@@ -24,7 +24,7 @@ void gd::MouseProcess::OnWindowMessage(HWND hWnd, UINT message, WPARAM wParam, L
 		aLDouble = true;
 		[[fallthrough]];
 	case WM_LBUTTONDOWN:
-		// ƒhƒ‰ƒbƒO‚É‰æ–ÊŠO‚Öƒ}ƒEƒX‚ªˆÚ“®‚µ‚Ä‚àƒLƒƒƒvƒ`ƒƒ‚ğ‘±‚¯‚é
+		// ãƒ‰ãƒ©ãƒƒã‚°æ™‚ã«ç”»é¢å¤–ã¸ãƒã‚¦ã‚¹ãŒç§»å‹•ã—ã¦ã‚‚ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’ç¶šã‘ã‚‹
 		if (setMouseCapture(hWnd))
 		{
 			aLPressed = true;
@@ -36,7 +36,7 @@ void gd::MouseProcess::OnWindowMessage(HWND hWnd, UINT message, WPARAM wParam, L
 		aRDouble = true;
 		[[fallthrough]];
 	case WM_RBUTTONDOWN:
-		// ƒhƒ‰ƒbƒO‚É‰æ–ÊŠO‚Öƒ}ƒEƒX‚ªˆÚ“®‚µ‚Ä‚àƒLƒƒƒvƒ`ƒƒ‚ğ‘±‚¯‚é
+		// ãƒ‰ãƒ©ãƒƒã‚°æ™‚ã«ç”»é¢å¤–ã¸ãƒã‚¦ã‚¹ãŒç§»å‹•ã—ã¦ã‚‚ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’ç¶šã‘ã‚‹
 		if (setMouseCapture(hWnd))
 		{
 			aRPressed = true;
@@ -48,7 +48,7 @@ void gd::MouseProcess::OnWindowMessage(HWND hWnd, UINT message, WPARAM wParam, L
 		aMDouble = true;
 		[[fallthrough]];
 	case WM_MBUTTONDOWN:
-		// ƒhƒ‰ƒbƒO‚É‰æ–ÊŠO‚Öƒ}ƒEƒX‚ªˆÚ“®‚µ‚Ä‚àƒLƒƒƒvƒ`ƒƒ‚ğ‘±‚¯‚é
+		// ãƒ‰ãƒ©ãƒƒã‚°æ™‚ã«ç”»é¢å¤–ã¸ãƒã‚¦ã‚¹ãŒç§»å‹•ã—ã¦ã‚‚ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’ç¶šã‘ã‚‹
 		if (setMouseCapture(hWnd))
 		{
 			aMPressed = true;
@@ -57,17 +57,17 @@ void gd::MouseProcess::OnWindowMessage(HWND hWnd, UINT message, WPARAM wParam, L
 		break;
 
 	case WM_LBUTTONUP:
-		// ƒ}ƒEƒX‚ÌƒLƒƒƒvƒ`ƒƒ‚ğI—¹‚µ‚ÄAaLPressedAaRPressedAaMPressed‚Éfalse‚ğİ’è‚·‚é
+		// ãƒã‚¦ã‚¹ã®ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’çµ‚äº†ã—ã¦ã€aLPressedã€aRPressedã€aMPressedã«falseã‚’è¨­å®šã™ã‚‹
 		releaseMouseCapture();
 		break;
 
 	case WM_RBUTTONUP:
-		// ƒ}ƒEƒX‚ÌƒLƒƒƒvƒ`ƒƒ‚ğI—¹‚µ‚ÄAaLPressedAaRPressedAaMPressed‚Éfalse‚ğİ’è‚·‚é
+		// ãƒã‚¦ã‚¹ã®ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’çµ‚äº†ã—ã¦ã€aLPressedã€aRPressedã€aMPressedã«falseã‚’è¨­å®šã™ã‚‹
 		releaseMouseCapture();
 		break;
 
 	case WM_MBUTTONUP:
-		// ƒ}ƒEƒX‚ÌƒLƒƒƒvƒ`ƒƒ‚ğI—¹‚µ‚ÄAaLPressedAaRPressedAaMPressed‚Éfalse‚ğİ’è‚·‚é
+		// ãƒã‚¦ã‚¹ã®ã‚­ãƒ£ãƒ—ãƒãƒ£ã‚’çµ‚äº†ã—ã¦ã€aLPressedã€aRPressedã€aMPressedã«falseã‚’è¨­å®šã™ã‚‹
 		releaseMouseCapture();
 		break;
 
@@ -79,7 +79,7 @@ void gd::MouseProcess::OnWindowMessage(HWND hWnd, UINT message, WPARAM wParam, L
 
 void gd::MouseProcess::nextFrame()
 {
-	// ƒ}ƒEƒXÀ•W‚ğXV
+	// ãƒã‚¦ã‚¹åº§æ¨™ã‚’æ›´æ–°
 	cMouse = bMouse;
 	bMouse = aMouse;
 
@@ -87,7 +87,7 @@ void gd::MouseProcess::nextFrame()
 	bRDragStart = aRDragStart;
 	bMDragStart = aMDragStart;
 
-	// ƒNƒŠƒbƒNî•ñ‚ğXV
+	// ã‚¯ãƒªãƒƒã‚¯æƒ…å ±ã‚’æ›´æ–°
 	cLPressed = bLPressed;
 	bLPressed = aLPressed;
 

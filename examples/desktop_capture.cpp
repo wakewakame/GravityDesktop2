@@ -18,14 +18,14 @@ public:
     {
         RootComponent::init(graph);
 
-        // ƒfƒXƒNƒgƒbƒv‚ÌƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹æ“¾
+        // ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«å–å¾—
         auto desk = FakeDesktopComponent::getDesktopHwnd();
 
-        // ‘ÎÛ‚ÌƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹‚ğƒLƒƒƒvƒ`ƒƒŠJn
+        // å¯¾è±¡ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«ã‚’ã‚­ãƒ£ãƒ—ãƒãƒ£é–‹å§‹
         wallpaperCapture.start(graph.getDeviceContext(), desk.value.wallpaper);
         listviewCapture.start(graph.getDeviceContext(), desk.value.listview);
 
-        // ƒfƒXƒNƒgƒbƒv‚ÌƒAƒCƒRƒ“î•ñ‚Ìæ“¾
+        // ãƒ‡ã‚¹ã‚¯ãƒˆãƒƒãƒ—ã®ã‚¢ã‚¤ã‚³ãƒ³æƒ…å ±ã®å–å¾—
         icons = std::make_unique<Icons>(desk.value.listview);
         icons->update();
     }
@@ -33,11 +33,11 @@ public:
     {
         RootComponent::render(graph);
 
-        // •Ç†‚Ì•`‰æ
+        // å£ç´™ã®æç”»
         graph.setRenderMode(BlendMode::Opaque, DepthMode::DepthNone, RasterizerMode::CullNone);
         graph.image(wallpaperCapture.getBackupImage(), RECT{ 0, 0, width, height });
 
-        // ‘SƒAƒCƒRƒ“‚Ì•`‰æ
+        // å…¨ã‚¢ã‚¤ã‚³ãƒ³ã®æç”»
         graph.setRenderMode(BlendMode::AlphaBlend2, DepthMode::DepthNone, RasterizerMode::CullNone);
         for (auto& icon : *icons)
         {
@@ -45,7 +45,7 @@ public:
             graph.image(listviewCapture.getImage(), icon->itemArea(), position, {0.0, 0.0}, 0.0);
         }
 
-        // ƒAƒCƒRƒ“‚ğ˜g‚ÅˆÍ‚¤
+        // ã‚¢ã‚¤ã‚³ãƒ³ã‚’æ ã§å›²ã†
         graph.fill(1.f, 0.f, 0.f, .0f);
         graph.stroke(1.f, 0.f, 0.f, 0.5f);
         for (auto& icon : *icons)
@@ -62,7 +62,7 @@ public:
 
 int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _In_ LPWSTR lpCmdLine, _In_ int nCmdShow)
 {
-    // Œ»İ‚ÌƒXƒŒƒbƒh‚ÅCOMƒ‰ƒCƒuƒ‰ƒŠ‚ğg—p‚·‚é‚±‚Æ‚ğéŒ¾‚·‚é
+    // ç¾åœ¨ã®ã‚¹ãƒ¬ãƒƒãƒ‰ã§COMãƒ©ã‚¤ãƒ–ãƒ©ãƒªã‚’ä½¿ç”¨ã™ã‚‹ã“ã¨ã‚’å®£è¨€ã™ã‚‹
     Microsoft::WRL::Wrappers::RoInitializeWrapper initWrapper{RO_INIT_SINGLETHREADED};
     if (!SUCCEEDED(initWrapper)) return 3;
 

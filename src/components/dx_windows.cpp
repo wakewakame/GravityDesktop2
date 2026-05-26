@@ -7,34 +7,34 @@ size_t gd::Windows::createCount = 0;
 gd::Windows::Windows(HINSTANCE hInstance, int nCmdShow) : hInstance(hInstance), nCmdShow(nCmdShow)
 {
     /*
-    ƒƒ‚ : CoInitializeEx‚Ì‘æ“ñˆø”‚ÉCOINIT_APARTMENTTHREADED‚ğw’è‚µ‚Ä‚¢‚é——R‚É‚Â‚¢‚Ä
+    ãƒ¡ãƒ¢ : CoInitializeExã®ç¬¬äºŒå¼•æ•°ã«COINIT_APARTMENTTHREADEDã‚’æŒ‡å®šã—ã¦ã„ã‚‹ç†ç”±ã«ã¤ã„ã¦
 
-    DirectX3D©‘Ì‚ÍŠÈˆÕCOM‚ğg—p‚µ‚Ä‚¢‚é‚ªADirect3D Audio‚È‚Ç‚Íƒtƒ‹ƒXƒyƒbƒN‚Ì
-    COM‚ÉˆË‘¶‚µ‚½ƒRƒ“ƒ|[ƒlƒ“ƒg‚ª‚ ‚éB
-    CoInitializeEx‚Ì‘æ“ñˆø”‚ÉCOINITBASE_MULTITHREADED‚È‚Ç‚ğw’è‚µ‚½ó‘Ô‚Åƒt
-    ƒ‹ƒXƒyƒbƒN‚ÌCOM‚ÉˆË‘¶‚µ‚½ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğg—p‚·‚é‚Æƒq[ƒvƒƒ‚ƒŠ‚ğ”j‰ó‚³‚ê‚é‰Â”\
-    «‚ª‚ ‚é‚½‚ßA‚±‚±‚Å‚ÍCOINIT_APARTMENTTHREADED‚ğw’è‚µ‚½B
+    DirectX3Dè‡ªä½“ã¯ç°¡æ˜“COMã‚’ä½¿ç”¨ã—ã¦ã„ã‚‹ãŒã€Direct3D Audioãªã©ã¯ãƒ•ãƒ«ã‚¹ãƒšãƒƒã‚¯ã®
+    COMã«ä¾å­˜ã—ãŸã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆãŒã‚ã‚‹ã€‚
+    CoInitializeExã®ç¬¬äºŒå¼•æ•°ã«COINITBASE_MULTITHREADEDãªã©ã‚’æŒ‡å®šã—ãŸçŠ¶æ…‹ã§ãƒ•
+    ãƒ«ã‚¹ãƒšãƒƒã‚¯ã®COMã«ä¾å­˜ã—ãŸã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆã‚’ä½¿ç”¨ã™ã‚‹ã¨ãƒ’ãƒ¼ãƒ—ãƒ¡ãƒ¢ãƒªã‚’ç ´å£Šã•ã‚Œã‚‹å¯èƒ½
+    æ€§ãŒã‚ã‚‹ãŸã‚ã€ã“ã“ã§ã¯COINIT_APARTMENTTHREADEDã‚’æŒ‡å®šã—ãŸã€‚
     */
 
-    // DirectXMathƒ‰ƒCƒuƒ‰ƒŠ‚ªg—p‰Â”\‚©‚ğŠm”F‚·‚é
-    if (!XMVerifyCPUSupport()) { error(L"‚±‚ÌPC‚Å‚ÍDirectXMath‚ª—˜—p‚Å‚«‚Ü‚¹‚ñB"); }
+    // DirectXMathãƒ©ã‚¤ãƒ–ãƒ©ãƒªãŒä½¿ç”¨å¯èƒ½ã‹ã‚’ç¢ºèªã™ã‚‹
+    if (!XMVerifyCPUSupport()) { error(L"ã“ã®PCã§ã¯DirectXMathãŒåˆ©ç”¨ã§ãã¾ã›ã‚“ã€‚"); }
 }
 
 gd::Windows::~Windows()
 {
     /*
-    Ÿ‚Ì‚æ‚¤‚ÈƒvƒƒOƒ‰ƒ€‚ÍƒCƒeƒŒ[ƒ^‚Ì”j‰ó‚ğ‹N‚±‚µ‚Ü‚·B
+    æ¬¡ã®ã‚ˆã†ãªãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯ã‚¤ãƒ†ãƒ¬ãƒ¼ã‚¿ã®ç ´å£Šã‚’èµ·ã“ã—ã¾ã™ã€‚
     
     for (auto windowItr = windows.begin(); windowItr != windows.end(); ++windowItr)
     {
         DestroyWindow(windowItr->first);
     }
     
-    ‚±‚ê‚ÍDestroyWindow‚Ì’†‚Åˆ—‚ªWinProc‚ÉƒfƒBƒXƒpƒbƒ`‚³‚êA‚»‚Ì’†‚Åwindows.erase‚ªÀs‚³‚ê‚é‚½‚ß‚Å‚·B
-    ‚±‚ê‚ğ”ğ‚¯‚é‚½‚ßAƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹‚Ì”z—ñ‚ğì¬‚µ‚Ä‚©‚çƒEƒBƒ“ƒhƒE‚ğ”jŠü‚µ‚Ü‚·B
+    ã“ã‚Œã¯DestroyWindowã®ä¸­ã§å‡¦ç†ãŒWinProcã«ãƒ‡ã‚£ã‚¹ãƒ‘ãƒƒãƒã•ã‚Œã€ãã®ä¸­ã§windows.eraseãŒå®Ÿè¡Œã•ã‚Œã‚‹ãŸã‚ã§ã™ã€‚
+    ã“ã‚Œã‚’é¿ã‘ã‚‹ãŸã‚ã€ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«ã®é…åˆ—ã‚’ä½œæˆã—ã¦ã‹ã‚‰ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ç ´æ£„ã—ã¾ã™ã€‚
     */
 
-    // ‘S‚Ä‚ÌƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹‚ğæ“¾‚·‚é
+    // å…¨ã¦ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—ã™ã‚‹
     std::vector<HWND> hwndArray;
     hwndArray.reserve(windows.size());
     for (auto windowItr = windows.begin(); windowItr != windows.end(); ++windowItr)
@@ -42,7 +42,7 @@ gd::Windows::~Windows()
         hwndArray.push_back(windowItr->first);
     }
 
-    // ‘S‚Ä‚ÌƒEƒBƒ“ƒhƒE‚ğ”jŠü‚·‚é
+    // å…¨ã¦ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ç ´æ£„ã™ã‚‹
     for (HWND hwnd : hwndArray) DestroyWindow(hwnd);
     assert(0 == windows.size());
 }
@@ -51,13 +51,13 @@ int gd::Windows::create(std::unique_ptr<RootComponent>&& rootComponent)
 {
     assert(static_cast<bool>(rootComponent));
 
-    // rootComponent‚ÉhInstance‚ğ“n‚·
+    // rootComponentã«hInstanceã‚’æ¸¡ã™
     rootComponent->setInstance(hInstance);
 
-    // ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX‚Ì–¼‘O‚Ìd•¡‚ğ”ğ‚¯‚é‚½‚ß‚ÉŒê”ö‚É”š‚ğ’Ç‰Á‚·‚é
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹ã®åå‰ã®é‡è¤‡ã‚’é¿ã‘ã‚‹ãŸã‚ã«èªå°¾ã«æ•°å­—ã‚’è¿½åŠ ã™ã‚‹
     std::string windowClass = rootComponent->getTitle() + std::to_string(createCount++);
 
-    // std::string‚©‚çLPCWSTR‚É•ÏŠ·‚·‚é
+    // std::stringã‹ã‚‰LPCWSTRã«å¤‰æ›ã™ã‚‹
     using convert_t = std::codecvt_utf8<wchar_t>;
     std::wstring_convert<convert_t, wchar_t> strconverter;
     std::wstring wWindowTitle_ = strconverter.from_bytes(rootComponent->getTitle());
@@ -65,69 +65,69 @@ int gd::Windows::create(std::unique_ptr<RootComponent>&& rootComponent)
     LPCWSTR wWindowTitle = wWindowTitle_.c_str();
     LPCWSTR wWindowClass = wWindowClass_.c_str();
 
-    // ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX‚Ì“o˜^‚ÆƒEƒBƒ“ƒhƒE‚ğ¶¬‚·‚é
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹ã®ç™»éŒ²ã¨ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ç”Ÿæˆã™ã‚‹
     {
-        // PODŒ^‚Å‚Í‹ó‚Ì‰Šú‰»qƒŠƒXƒg‚Í0‚É‰Šú‰»‚³‚ê‚é
+        // PODå‹ã§ã¯ç©ºã®åˆæœŸåŒ–å­ãƒªã‚¹ãƒˆã¯0ã«åˆæœŸåŒ–ã•ã‚Œã‚‹
         WNDCLASSEXW wcex = {};
         wcex.cbSize = sizeof(WNDCLASSEXW);
 
-        // ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX‚ÌƒXƒ^ƒCƒ‹‚ğw’è‚·‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹ã®ã‚¹ã‚¿ã‚¤ãƒ«ã‚’æŒ‡å®šã™ã‚‹
         wcex.style = rootComponent->getWindowClassStyle();
 
-        // ‘—‚ç‚ê‚Ä‚­‚éƒEƒBƒ“ƒhƒEƒƒbƒZ[ƒW‚ğˆ—‚·‚é‚½‚ß‚ÌƒR[ƒ‹ƒoƒbƒNŠÖ”(ƒEƒBƒ“ƒhƒEƒvƒƒV[ƒWƒƒ)‚ğw’è‚·‚é
+        // é€ã‚‰ã‚Œã¦ãã‚‹ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å‡¦ç†ã™ã‚‹ãŸã‚ã®ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯é–¢æ•°(ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£)ã‚’æŒ‡å®šã™ã‚‹
         wcex.lpfnWndProc = WndProc;
 
-        // ƒCƒ“ƒXƒ^ƒ“ƒX‚Ö‚Ìƒnƒ“ƒhƒ‹‚ğw’è‚·‚é
+        // ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã¸ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’æŒ‡å®šã™ã‚‹
         wcex.hInstance = hInstance;
 
-        // ƒAƒvƒŠƒP[ƒVƒ‡ƒ“‚ÌƒAƒCƒRƒ“‚ğw’è‚·‚é
+        // ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³ã®ã‚¢ã‚¤ã‚³ãƒ³ã‚’æŒ‡å®šã™ã‚‹
         wcex.hIcon = rootComponent->getIcon();
         wcex.hIconSm = rootComponent->getIcon();
 
-        // ƒEƒBƒ“ƒhƒE‚Ìƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ğw’è‚·‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã‚’æŒ‡å®šã™ã‚‹
         wcex.hCursor = LoadCursorW(nullptr, IDC_ARROW);
 
-        // ”wŒiƒuƒ‰ƒV‚Ö‚Ìƒnƒ“ƒhƒ‹‚ğw’è‚·‚é@(‘I‘ğ‚µ‚½’l‚É+1‚·‚é•K—v‚ª‚ ‚é)
+        // èƒŒæ™¯ãƒ–ãƒ©ã‚·ã¸ã®ãƒãƒ³ãƒ‰ãƒ«ã‚’æŒ‡å®šã™ã‚‹ã€€(é¸æŠã—ãŸå€¤ã«+1ã™ã‚‹å¿…è¦ãŒã‚ã‚‹)
         wcex.hbrBackground = reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1);
 
-        // ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX–¼‚ğw’è‚·‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹åã‚’æŒ‡å®šã™ã‚‹
         wcex.lpszClassName = wWindowClass;
 
-        // ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX‚ğ“o˜^‚·‚é
-        if (!RegisterClassExW(&wcex)) { error(L"ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX‚Ì“o˜^‚É¸”s‚µ‚Ü‚µ‚½B"); return 1; }
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹ã‚’ç™»éŒ²ã™ã‚‹
+        if (!RegisterClassExW(&wcex)) { error(L"ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹ã®ç™»éŒ²ã«å¤±æ•—ã—ã¾ã—ãŸã€‚"); return 1; }
 
-        // ¶¬‚·‚éƒEƒBƒ“ƒhƒEƒTƒCƒY‚ğæ“¾‚·‚é
+        // ç”Ÿæˆã™ã‚‹ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã‚’å–å¾—ã™ã‚‹
         SIZE windowSize = rootComponent->getDefaultSize();
         RECT rc = { 0, 0, windowSize.cx, windowSize.cy };
 
-        // ƒEƒBƒ“ƒhƒE‚ÌƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ÌƒTƒCƒY‚©‚çAƒEƒBƒ“ƒhƒE‘S‘Ì‚Ì—Ìˆæ‚ÌƒTƒCƒY‚ğ‹‚ß‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã®ã‚µã‚¤ã‚ºã‹ã‚‰ã€ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å…¨ä½“ã®é ˜åŸŸã®ã‚µã‚¤ã‚ºã‚’æ±‚ã‚ã‚‹
         DWORD windowStyle = rootComponent->getWindowStyle();
         AdjustWindowRect(&rc, windowStyle, FALSE);
 
-        // ƒEƒBƒ“ƒhƒE‚ğ¶¬‚·‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ç”Ÿæˆã™ã‚‹
         HWND hWnd = CreateWindowExW(
             0, wcex.lpszClassName, wWindowTitle, windowStyle,
             CW_USEDEFAULT, CW_USEDEFAULT, rc.right - rc.left, rc.bottom - rc.top, nullptr, nullptr, wcex.hInstance,
             reinterpret_cast<LPVOID>(this)
         );
-        if (!hWnd) { error(L"ƒEƒBƒ“ƒhƒE‚Ì¶¬‚É¸”s‚µ‚Ü‚µ‚½B"); return 1; }
+        if (!hWnd) { error(L"ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ç”Ÿæˆã«å¤±æ•—ã—ã¾ã—ãŸã€‚"); return 1; }
 
-        // ƒEƒBƒ“ƒhƒE‚Ì•\¦ó‘Ô‚ğİ’è‚·‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®è¡¨ç¤ºçŠ¶æ…‹ã‚’è¨­å®šã™ã‚‹
         ShowWindow(hWnd, nCmdShow);
 
-        // ¶¬‚µ‚½ƒEƒBƒ“ƒhƒE‚ÌƒNƒ‰ƒCƒAƒ“ƒg—Ìˆæ‚ğæ“¾‚·‚é
+        // ç”Ÿæˆã—ãŸã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆé ˜åŸŸã‚’å–å¾—ã™ã‚‹
         GetClientRect(hWnd, &rc);
 
-        // DxWindowƒCƒ“ƒXƒ^ƒ“ƒX‚ğ¶¬‚·‚é
+        // DxWindowã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ç”Ÿæˆã™ã‚‹
         std::unique_ptr<Window> window = std::make_unique<Window>();
 
-        // window‚ğ‰Šú‰»‚·‚é
+        // windowã‚’åˆæœŸåŒ–ã™ã‚‹
         window->Initialize(hWnd, rc.right - rc.left, rc.bottom - rc.top);
 
-        // window‚ÉrootComponent‚ğ“o˜^‚·‚é
+        // windowã«rootComponentã‚’ç™»éŒ²ã™ã‚‹
         window->SetRootComponent(std::move(rootComponent));
 
-        // window‚ğwindows‚É“o˜^‚·‚é
+        // windowã‚’windowsã«ç™»éŒ²ã™ã‚‹
         windows.insert(std::make_pair(hWnd, std::move(window)));
     }
 
@@ -136,23 +136,23 @@ int gd::Windows::create(std::unique_ptr<RootComponent>&& rootComponent)
 
 int gd::Windows::waitUntilExit()
 {
-    // PODŒ^‚Å‚Í‹ó‚Ì‰Šú‰»qƒŠƒXƒg‚Í0‚É‰Šú‰»‚³‚ê‚é
+    // PODå‹ã§ã¯ç©ºã®åˆæœŸåŒ–å­ãƒªã‚¹ãƒˆã¯0ã«åˆæœŸåŒ–ã•ã‚Œã‚‹
     MSG msg = {};
 
-    // ‘S‚Ä‚ÌƒEƒBƒ“ƒhƒE‚ªI—¹‚·‚é‚Ü‚Åƒ‹[ƒv‚·‚é
+    // å…¨ã¦ã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒçµ‚äº†ã™ã‚‹ã¾ã§ãƒ«ãƒ¼ãƒ—ã™ã‚‹
     while (windows.size() > 0)
     {
-        // ƒEƒBƒ“ƒhƒEƒƒbƒZ[ƒW‚ª‘—‚ç‚ê‚Ä‚«‚½ê‡‚Í‚»‚ê‚ğˆ—‚·‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒé€ã‚‰ã‚Œã¦ããŸå ´åˆã¯ãã‚Œã‚’å‡¦ç†ã™ã‚‹
         if (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
         {
-            // WndProc‚ÉƒƒbƒZ[ƒW‚ğƒfƒBƒXƒpƒbƒ`‚·‚é
+            // WndProcã«ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’ãƒ‡ã‚£ã‚¹ãƒ‘ãƒƒãƒã™ã‚‹
             TranslateMessage(&msg);
             DispatchMessage(&msg);
 
-            // WM_QUIT‚ª‘—‚ç‚ê‚Ä‚«‚½‚çI—¹‚·‚é
+            // WM_QUITãŒé€ã‚‰ã‚Œã¦ããŸã‚‰çµ‚äº†ã™ã‚‹
             if (WM_QUIT == msg.message) break;
         }
-        // ƒEƒBƒ“ƒhƒE‚ğXV‚·‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’æ›´æ–°ã™ã‚‹
         else
         {
             for (auto windowItr = windows.begin(); windowItr != windows.end(); ++windowItr)
@@ -167,7 +167,7 @@ int gd::Windows::waitUntilExit()
 
 void gd::Windows::error(LPCWSTR description)
 {
-    // ƒGƒ‰[ƒ_ƒCƒAƒƒO‚ğ•\¦‚·‚é
+    // ã‚¨ãƒ©ãƒ¼ãƒ€ã‚¤ã‚¢ãƒ­ã‚°ã‚’è¡¨ç¤ºã™ã‚‹
     MessageBoxW(nullptr, description, L"error", MB_OK | MB_ICONERROR);
 }
 
@@ -175,55 +175,55 @@ LRESULT CALLBACK gd::Windows::SubProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARA
 {
     if (windows.count(hWnd))
     {
-        // ‘—‚ç‚ê‚Ä‚«‚½ƒEƒBƒ“ƒhƒEƒƒbƒZ[ƒW‚ğgame‚É‚à‘—‚é
+        // é€ã‚‰ã‚Œã¦ããŸã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’gameã«ã‚‚é€ã‚‹
         windows[hWnd]->OnWindowMessage(uMsg, wParam, lParam);
 
-        // ƒEƒBƒ“ƒhƒE‚ª”jŠü‚³‚ê‚æ‚¤‚Æ‚µ‚Ä‚¢‚é‚Æ‚«‚Íwindow‚ğ”jŠü‚·‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒç ´æ£„ã•ã‚Œã‚ˆã†ã¨ã—ã¦ã„ã‚‹ã¨ãã¯windowã‚’ç ´æ£„ã™ã‚‹
         if (WM_DESTROY == uMsg)
         {
             windows.erase(hWnd);
         }
     }
 
-    // ‚»‚Ì‚Ù‚©‚ÌƒƒbƒZ[ƒW‚ÍƒfƒtƒHƒ‹ƒg‚Ìˆ—‚ğs‚¤
+    // ãã®ã»ã‹ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã¯ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®å‡¦ç†ã‚’è¡Œã†
     return DefSubclassProc(hWnd, uMsg, wParam, lParam);
 }
 
 LRESULT CALLBACK gd::Windows::WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
-    // CreateWindowExW‚É‚æ‚Á‚ÄƒEƒBƒ“ƒhƒE‚ª¶¬‚³‚ê‚é‚Æ‚«
+    // CreateWindowExWã«ã‚ˆã£ã¦ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒç”Ÿæˆã•ã‚Œã‚‹ã¨ã
     if (WM_NCCREATE == uMsg)
     {
-        // ƒEƒBƒ“ƒhƒEƒTƒuƒNƒ‰ƒX‚ÌŠÖ”‚ğ’è‹`
-        // uIdSubclass‚É‚Í©g‚ÌsubClassProc‚Ìƒ|ƒCƒ“ƒ^‚ğ“ü‚ê‚é
-        // dwRefData‚É‚Ígd::Windows‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ğ“ü‚ê‚é
+        // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µãƒ–ã‚¯ãƒ©ã‚¹ã®é–¢æ•°ã‚’å®šç¾©
+        // uIdSubclassã«ã¯è‡ªèº«ã®subClassProcã®ãƒã‚¤ãƒ³ã‚¿ã‚’å…¥ã‚Œã‚‹
+        // dwRefDataã«ã¯gd::Windowsã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’å…¥ã‚Œã‚‹
         static SUBCLASSPROC const subClassProc = [](
             HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam, UINT_PTR uIdSubclass, DWORD_PTR dwRefData
         ) -> LRESULT
         {
             assert(dwRefData);
 
-            // gd::Windows‚Ìƒƒ“ƒoŠÖ”‚ÌSubProc‚ğŒÄ‚Ño‚·
+            // gd::Windowsã®ãƒ¡ãƒ³ãƒé–¢æ•°ã®SubProcã‚’å‘¼ã³å‡ºã™
             LRESULT const result = reinterpret_cast<Windows*>(dwRefData)->SubProc(hWnd, uMsg, wParam, lParam);
 
-            // ƒEƒBƒ“ƒhƒE‚ª”jŠü‚³‚ê‚é‘O‚ÉƒTƒuƒNƒ‰ƒX‚Ì“o˜^‚ğ‰ğœ‚·‚é
+            // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒç ´æ£„ã•ã‚Œã‚‹å‰ã«ã‚µãƒ–ã‚¯ãƒ©ã‚¹ã®ç™»éŒ²ã‚’è§£é™¤ã™ã‚‹
             if (WM_DESTROY == uMsg) { RemoveWindowSubclass(hWnd, reinterpret_cast<SUBCLASSPROC>(uIdSubclass), uIdSubclass); }
 
             return result;
         };
 
-        // subClassProc‚ğƒEƒBƒ“ƒhƒEƒTƒuƒNƒ‰ƒX‚Æ‚µ‚Ä“o˜^‚·‚é
+        // subClassProcã‚’ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µãƒ–ã‚¯ãƒ©ã‚¹ã¨ã—ã¦ç™»éŒ²ã™ã‚‹
         CREATESTRUCT* const createStruct = reinterpret_cast<CREATESTRUCT*>(lParam);
         if (!SetWindowSubclass(
             hWnd, subClassProc, reinterpret_cast<UINT_PTR>(subClassProc), reinterpret_cast<DWORD_PTR>(createStruct->lpCreateParams)
         ))
         {
-            // ƒTƒuƒNƒ‰ƒX‰»‚ª¸”s‚µ‚½‚½‚ß0‚ğ•Ô‚·
-            // ‚±‚ê‚É‚æ‚èCreateWindowExW‚ÅNULL‚ª•Ô‚³‚ê‚é‚æ‚¤‚É‚È‚é
+            // ã‚µãƒ–ã‚¯ãƒ©ã‚¹åŒ–ãŒå¤±æ•—ã—ãŸãŸã‚0ã‚’è¿”ã™
+            // ã“ã‚Œã«ã‚ˆã‚ŠCreateWindowExWã§NULLãŒè¿”ã•ã‚Œã‚‹ã‚ˆã†ã«ãªã‚‹
             return 0;
         }
     }
 
-    // ‚ ‚Æ‚ÍƒfƒtƒHƒ‹ƒg‚ÌƒEƒBƒ“ƒhƒEƒvƒƒV[ƒWƒƒ‚É”C‚¹‚é
+    // ã‚ã¨ã¯ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£ã«ä»»ã›ã‚‹
     return DefWindowProcW(hWnd, uMsg, wParam, lParam);
 }

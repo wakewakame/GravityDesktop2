@@ -17,11 +17,11 @@ gd::Graph::~Graph()
 
 void gd::Graph::CreateDevice(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& d3dContext)
 {
-    // ID3D11DeviceContext‚Ìƒ|ƒCƒ“ƒ^‚ğ‚Á‚Ä‚¨‚­
-    // (ComPtr‚Ì‘ã“ü‰‰Zq‚ÍQÆƒJƒEƒ“ƒg‚ğƒCƒ“ƒNƒŠƒƒ“ƒg‚µ‚ÄAƒ|ƒCƒ“ƒ^‚ÌŠ—LŒ ‚ğ‹¤—L‚·‚é)
+    // ID3D11DeviceContextã®ãƒã‚¤ãƒ³ã‚¿ã‚’æŒã£ã¦ãŠã
+    // (ComPtrã®ä»£å…¥æ¼”ç®—å­ã¯å‚ç…§ã‚«ã‚¦ãƒ³ãƒˆã‚’ã‚¤ãƒ³ã‚¯ãƒªãƒ¡ãƒ³ãƒˆã—ã¦ã€ãƒã‚¤ãƒ³ã‚¿ã®æ‰€æœ‰æ¨©ã‚’å…±æœ‰ã™ã‚‹)
     m_d3dContext = d3dContext;
 
-    // ID3D11Device‚ğæ“¾‚·‚é
+    // ID3D11Deviceã‚’å–å¾—ã™ã‚‹
     Microsoft::WRL::ComPtr<ID3D11Device> m_d3dDevice;
     m_d3dContext->GetDevice(&m_d3dDevice);
 
@@ -49,7 +49,7 @@ void gd::Graph::CreateDevice(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& d3dCon
 
 void gd::Graph::CreateResources(const UINT backBufferWidth, const UINT backBufferHeight)
 {
-    // ‰æ–ÊƒTƒCƒY‚É‡‚í‚¹‚ÄƒvƒƒWƒFƒNƒVƒ‡ƒ“s—ñ‚ğŒvZ‚µ’¼‚·
+    // ç”»é¢ã‚µã‚¤ã‚ºã«åˆã‚ã›ã¦ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ã‚·ãƒ§ãƒ³è¡Œåˆ—ã‚’è¨ˆç®—ã—ç›´ã™
     m_proj = Matrix::CreateOrthographicOffCenter(
         0.f, float(backBufferWidth), float(backBufferHeight), 0.f, -1.f, 1.f
     );
@@ -102,7 +102,7 @@ int gd::Graph::beginShape(bool enableFill, float strokeWeight)
     isEnableFill = enableFill;
     strokeWeightBrush = strokeWeight;
 
-    // ˆÈ‘O‚Ì’¸“_‚Ìíœ
+    // ä»¥å‰ã®é ‚ç‚¹ã®å‰Šé™¤
     if (isEnableFill) { fillIndices.clear(); fillVertices.clear(); }
     if (strokeWeightBrush > 0.f) { strokeVertices.clear(); }
 
@@ -112,14 +112,14 @@ int gd::Graph::beginShape(bool enableFill, float strokeWeight)
 
 void gd::Graph::vertex(float x, float y)
 {
-    // “h‚è‚Â‚Ô‚µ‚Ì’¸“_‚Ì’Ç‰Á
+    // å¡—ã‚Šã¤ã¶ã—ã®é ‚ç‚¹ã®è¿½åŠ 
     if (isEnableFill)
     {
         VertexPositionColor v{ Vector3{ x, y, 0.f }, fillBrush };
         fillVertices.push_back(v);
     }
 
-    // ˜gü‚Ì’¸“_‚Ì’Ç‰Á
+    // æ ç·šã®é ‚ç‚¹ã®è¿½åŠ 
     if (strokeWeightBrush > 0.f)
     {
         VertexPositionColor v{ Vector3{ x, y, 0.f }, strokeBrush };
@@ -140,11 +140,11 @@ int gd::Graph::endShape(bool loopStroke)
 
     m_primitiveBatch->Begin();
 
-    // ’¸“_”‚ª2ˆÈ‰º‚¾‚Æ•`‰æ‚µ‚È‚¢‚Ì‚Æ“¯‚¶‚Å‚ ‚é‚½‚ßA’¸“_”‚ª3ˆÈã‚Å•`‰æ
+    // é ‚ç‚¹æ•°ãŒ2ä»¥ä¸‹ã ã¨æç”»ã—ãªã„ã®ã¨åŒã˜ã§ã‚ã‚‹ãŸã‚ã€é ‚ç‚¹æ•°ãŒ3ä»¥ä¸Šã§æç”»
     if (isEnableFill && fillVertices.size() >= 3)
     {
-        // TRIANGLESTRIP‚Å“h‚è‚Â‚Ô‚µ‚ğs‚¤‚Ì‚ÅA’¸“_‚ÌƒCƒ“ƒfƒbƒNƒX‚ğw’è‚·‚é•K—v‚ª‚ ‚é
-        // ‚½‚Æ‚¦‚ÎA’¸“_‚ª10ŒÂ‚Ìê‡‚ÍŸ‚Ì‚æ‚¤‚ÉƒCƒ“ƒfƒbƒNƒX‚ğU‚é (¶: ’¸“_‚Ì’Ç‰Á‡, ‰E: ’¸“_‚ÌƒCƒ“ƒfƒbƒNƒX)
+        // TRIANGLESTRIPã§å¡—ã‚Šã¤ã¶ã—ã‚’è¡Œã†ã®ã§ã€é ‚ç‚¹ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’æŒ‡å®šã™ã‚‹å¿…è¦ãŒã‚ã‚‹
+        // ãŸã¨ãˆã°ã€é ‚ç‚¹ãŒ10å€‹ã®å ´åˆã¯æ¬¡ã®ã‚ˆã†ã«ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’æŒ¯ã‚‹ (å·¦: é ‚ç‚¹ã®è¿½åŠ é †, å³: é ‚ç‚¹ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹)
         // 0123456789 => 0918273645
         uint16_t size = fillVertices.size();
         fillIndices.reserve(fillVertices.size());
@@ -161,49 +161,49 @@ int gd::Graph::endShape(bool loopStroke)
         );
     }
 
-    // ’¸“_”‚ª1ˆÈ‰º‚¾‚Æ•`‰æ‚µ‚È‚¢‚Ì‚Æ“¯‚¶‚Å‚ ‚é‚½‚ßA’¸“_”‚ª2ˆÈã‚Å•`‰æ
+    // é ‚ç‚¹æ•°ãŒ1ä»¥ä¸‹ã ã¨æç”»ã—ãªã„ã®ã¨åŒã˜ã§ã‚ã‚‹ãŸã‚ã€é ‚ç‚¹æ•°ãŒ2ä»¥ä¸Šã§æç”»
     if ((strokeWeightBrush > 0.f) && (strokeVertices.size() >= 2))
     {
-        // strokeVertices‚É‘¾‚³‚ğ‚½‚¹‚½’¸“_”z—ñ‚ğŒvZ‚µ‚ÄtmpStrokeVertices‚ÉŠi”[‚·‚é
+        // strokeVerticesã«å¤ªã•ã‚’æŒãŸã›ãŸé ‚ç‚¹é…åˆ—ã‚’è¨ˆç®—ã—ã¦tmpStrokeVerticesã«æ ¼ç´ã™ã‚‹
         std::vector<DirectX::VertexPositionColor> tmpStrokeVertices;
         tmpStrokeVertices.reserve(
             (strokeVertices.size() * 4) + (loopStroke ? 2 : -4)
         );
 
-        // •K—v‚È—v‘f”‚ğ‚ ‚ç‚©‚¶‚ßŠm•Û‚·‚é
+        // å¿…è¦ãªè¦ç´ æ•°ã‚’ã‚ã‚‰ã‹ã˜ã‚ç¢ºä¿ã™ã‚‹
         if (loopStroke) { strokeVertices.push_back(strokeVertices[0]); }
 
         for (size_t index = 0; index < strokeVertices.size() - 1; index++)
         {
-            // ’¼ü‚Ìæ’[‚ÆI’[‚Ì“_
+            // ç›´ç·šã®å…ˆç«¯ã¨çµ‚ç«¯ã®ç‚¹
             const Vector3 p1 = strokeVertices[index].position;
             const Vector3 p2 = strokeVertices[index + 1].position;
 
-            // ’¼ü‚Ì–@ü‚Ì’PˆÊƒxƒNƒgƒ‹
+            // ç›´ç·šã®æ³•ç·šã®å˜ä½ãƒ™ã‚¯ãƒˆãƒ«
             Vector3 normal = p2 - p1;
             normal.Normalize();
             std::swap(normal.x, normal.y);
             normal.x *= -1.f;
 
-            // ¶¬‚³‚ê‚é’¼ü‚Ìæ’[‚Ìã‘¤
+            // ç”Ÿæˆã•ã‚Œã‚‹ç›´ç·šã®å…ˆç«¯ã®ä¸Šå´
             Vector3 p1_up = p1 + (normal * strokeWeightBrush);
             tmpStrokeVertices.push_back(
                 VertexPositionColor{ p1_up, strokeVertices[index].color }
             );
 
-            // ¶¬‚³‚ê‚é’¼ü‚Ìæ’[‚Ì‰º‘¤
+            // ç”Ÿæˆã•ã‚Œã‚‹ç›´ç·šã®å…ˆç«¯ã®ä¸‹å´
             Vector3 p1_dw = p1 - (normal * strokeWeightBrush);
             tmpStrokeVertices.push_back(
                 VertexPositionColor{ p1_dw, strokeVertices[index].color }
             );
 
-            // ¶¬‚³‚ê‚é’¼ü‚ÌI’[‚Ìã‘¤
+            // ç”Ÿæˆã•ã‚Œã‚‹ç›´ç·šã®çµ‚ç«¯ã®ä¸Šå´
             Vector3 p2_up = p2 + (normal * strokeWeightBrush);
             tmpStrokeVertices.push_back(
                 VertexPositionColor{ p2_up, strokeVertices[index + 1].color }
             );
 
-            // ¶¬‚³‚ê‚é’¼ü‚ÌI’[‚Ìã‘¤
+            // ç”Ÿæˆã•ã‚Œã‚‹ç›´ç·šã®çµ‚ç«¯ã®ä¸Šå´
             Vector3 p2_dw = p2 - (normal * strokeWeightBrush);
             tmpStrokeVertices.push_back(
                 VertexPositionColor{ p2_dw, strokeVertices[index + 1].color }
@@ -211,7 +211,7 @@ int gd::Graph::endShape(bool loopStroke)
         }
 
         if (loopStroke) {
-            // ü‚ÌI’[‚ğn’[‚ÆŒq‚°‚é
+            // ç·šã®çµ‚ç«¯ã‚’å§‹ç«¯ã¨ç¹‹ã’ã‚‹
             tmpStrokeVertices.push_back(tmpStrokeVertices[0]);
             tmpStrokeVertices.push_back(tmpStrokeVertices[1]);
         }
@@ -230,14 +230,14 @@ int gd::Graph::endShape(bool loopStroke)
 void gd::Graph::setRenderMode(BlendMode blend, DepthMode depth, RasterizerMode rasterizer)
 {
     blendState =
-        (BlendMode::Opaque      == blend) ? m_states->Opaque()     :  // ã‘‚«
-        (BlendMode::Additive    == blend) ? m_states->Additive()   :  // ‰ÁZ‡¬
-        (BlendMode::AlphaBlend2 == blend) ? m_states->AlphaBlend() :  // ƒAƒ‹ƒtƒ@ƒuƒŒƒ“ƒh2
-        m_states->NonPremultiplied();                                 // ƒAƒ‹ƒtƒ@ƒuƒŒƒ“ƒh1
+        (BlendMode::Opaque      == blend) ? m_states->Opaque()     :  // ä¸Šæ›¸ã
+        (BlendMode::Additive    == blend) ? m_states->Additive()   :  // åŠ ç®—åˆæˆ
+        (BlendMode::AlphaBlend2 == blend) ? m_states->AlphaBlend() :  // ã‚¢ãƒ«ãƒ•ã‚¡ãƒ–ãƒ¬ãƒ³ãƒ‰2
+        m_states->NonPremultiplied();                                 // ã‚¢ãƒ«ãƒ•ã‚¡ãƒ–ãƒ¬ãƒ³ãƒ‰1
 
     depthState =
-        (DepthMode::DepthDefault == depth) ? m_states->DepthDefault() :  // Zƒoƒbƒtƒ@‚ğg—p‚·‚é
-        m_states->DepthNone();                                           // Zƒoƒbƒtƒ@‚ğg—p‚µ‚È‚¢
+        (DepthMode::DepthDefault == depth) ? m_states->DepthDefault() :  // Zãƒãƒƒãƒ•ã‚¡ã‚’ä½¿ç”¨ã™ã‚‹
+        m_states->DepthNone();                                           // Zãƒãƒƒãƒ•ã‚¡ã‚’ä½¿ç”¨ã—ãªã„
 
     rasterozerState =
         (RasterizerMode::CullClockwise == rasterizer) ? m_states->CullClockwise() :
@@ -309,11 +309,11 @@ int gd::Graph::image(
     });
     m_spriteBatch->Draw(
         texture.Get(),
-        position,                // •`‰æ‚Ì’†SÀ•W
-        &area,                   // •`‰æ”ÍˆÍ
-        DirectX::Colors::White,  // ƒXƒvƒ‰ƒCƒg‚ğ’…F‚·‚éF
-        angle,                   // ‰ñ“]“x”
-        origin                   // ‰æ‘œ‚ÌŒ´“_
+        position,                // æç”»ã®ä¸­å¿ƒåº§æ¨™
+        &area,                   // æç”»ç¯„å›²
+        DirectX::Colors::White,  // ã‚¹ãƒ—ãƒ©ã‚¤ãƒˆã‚’ç€è‰²ã™ã‚‹è‰²
+        angle,                   // å›è»¢åº¦æ•°
+        origin                   // ç”»åƒã®åŸç‚¹
     );
     m_spriteBatch->End();
     return 0;

@@ -13,22 +13,22 @@ namespace gd
 		Component() {};
 		virtual ~Component() {};
 
-		// ¶¬‚ÉŒÄ‚Ño‚³‚ê‚é
+		// ç”Ÿæˆæ™‚ã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 		virtual void init(Graph& graph) {}
 
-		// update‚Íˆê’è‚ÌƒtƒŒ[ƒ€ƒŒ[ƒg‚ÅŒÄ‚Ño‚³‚ê‚é
+		// updateã¯ä¸€å®šã®ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¬ãƒ¼ãƒˆã§å‘¼ã³å‡ºã•ã‚Œã‚‹
 		virtual void update(float elapsedTime, const gd::Mouse& mouse, const gd::Keyboard& keyboard) {}
 
-		// render‚ÍWM_PAINT‚ª‘—‚ç‚ê‚Ä‚­‚é“x‚ÉŒÄ‚Ño‚³‚ê‚é
+		// renderã¯WM_PAINTãŒé€ã‚‰ã‚Œã¦ãã‚‹åº¦ã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 		virtual void render(gd::Graph& graph) {}
 
-		// I—¹‚ÉŒÄ‚Ño‚³‚ê‚é
+		// çµ‚äº†æ™‚ã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 		virtual void exit(Graph& graph) {}
 
-		// ƒŠƒTƒCƒY‚ÉŒÄ‚Ño‚³‚ê‚é
+		// ãƒªã‚µã‚¤ã‚ºæ™‚ã«å‘¼ã³å‡ºã•ã‚Œã‚‹
 		virtual void resize(int width, int height) {}
 
-		// ƒRƒ“ƒ|[ƒlƒ“ƒg–¼‚ğŒˆ‚ß‚é
+		// ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆåã‚’æ±ºã‚ã‚‹
 		virtual std::string getTitle() const { return "default component"; }
 	};
 }

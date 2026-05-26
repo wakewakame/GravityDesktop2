@@ -1,6 +1,6 @@
 /*
 
-‚±‚ê‚Í¶¬‚³‚ê‚½ƒEƒBƒ“ƒhƒE‚ªs‚¤‚×‚«ˆ—‚ð‚Ü‚Æ‚ß‚½ƒvƒƒOƒ‰ƒ€‚Å‚·B
+ã“ã‚Œã¯ç”Ÿæˆã•ã‚ŒãŸã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãŒè¡Œã†ã¹ãå‡¦ç†ã‚’ã¾ã¨ã‚ãŸãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§ã™ã€‚
 
 */
 
@@ -41,10 +41,10 @@ namespace gd
 		void OnResuming();
 		void OnWindowSizeChanged(int width, int height);
 
-		// ‚±‚ÌŠÖ”‚ÉƒEƒBƒ“ƒhƒEƒƒbƒZ[ƒW‚ª‘—‚ç‚ê‚Ä‚­‚é
+		// ã“ã®é–¢æ•°ã«ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒé€ã‚‰ã‚Œã¦ãã‚‹
 		void OnWindowMessage(UINT message, WPARAM wParam, LPARAM lParam);
 
-		// RootComponent‚ð“o˜^‚·‚é
+		// RootComponentã‚’ç™»éŒ²ã™ã‚‹
 		void SetRootComponent(std::unique_ptr<RootComponent>&& root_component);
 
 	private:
@@ -68,9 +68,9 @@ namespace gd
 		int  m_outputHeight;
 
 		/*
-		ƒƒ‚
-		ComPtr‚ÍŽQÆƒJƒEƒ“ƒ^‚ðŽ‚ÂƒXƒ}[ƒgƒ|ƒCƒ“ƒ^
-		ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚Æ‘ã“ü‰‰ŽZŽq‚Í‚Æ‚à‚ÉŽQÆƒJƒEƒ“ƒ^‚ð+1‚µ‚Äƒ|ƒCƒ“ƒ^‚ÌŠ—LŒ ‚ð‹¤—L‚·‚é
+		ãƒ¡ãƒ¢
+		ComPtrã¯å‚ç…§ã‚«ã‚¦ãƒ³ã‚¿ã‚’æŒã¤ã‚¹ãƒžãƒ¼ãƒˆãƒã‚¤ãƒ³ã‚¿
+		ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã¨ä»£å…¥æ¼”ç®—å­ã¯ã¨ã‚‚ã«å‚ç…§ã‚«ã‚¦ãƒ³ã‚¿ã‚’+1ã—ã¦ãƒã‚¤ãƒ³ã‚¿ã®æ‰€æœ‰æ¨©ã‚’å…±æœ‰ã™ã‚‹
 		*/
 
 		Microsoft::WRL::ComPtr<ID3D11Device>        m_d3dDevice;
